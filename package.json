@@ -1,11 +1,10 @@
 {
   "name": "vjsp-skills",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "The open agent skills ecosystem",
   "type": "module",
   "bin": {
-    "v-skills": "./bin/cli.mjs",
-    "add-skill": "./bin/cli.mjs"
+    "vjsp-skills": "./bin/cli.mjs"
   },
   "files": [
     "dist",
