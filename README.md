@@ -1,454 +1,302 @@
-# skills
+# vjsp-agent-skills
 
-The CLI for the open agent skills ecosystem.
+开放代理技能生态系统的 CLI 工具。
 
 <!-- agent-list:start -->
-Supports **OpenCode**, **Claude Code**, **Codex**, **Cursor**, and [37 more](#available-agents).
+支持 **VJSP-AI-Code**。
 <!-- agent-list:end -->
 
-## Install a Skill
+## 安装技能
 
 ```bash
-npx skills add vercel-labs/agent-skills
+npx v-skills add vercel-labs/agent-skills
 ```
 
-### Source Formats
+### 源格式
 
 ```bash
-# GitHub shorthand (owner/repo)
-npx skills add vercel-labs/agent-skills
+# GitHub 简写 (owner/repo)
+npx v-skills add vercel-labs/agent-skills
 
-# Full GitHub URL
-npx skills add https://github.com/vercel-labs/agent-skills
+# 完整 GitHub URL
+npx v-skills add https://github.com/vercel-labs/agent-skills
 
-# Direct path to a skill in a repo
-npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
+# 仓库中技能的直接路径
+npx v-skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
 
 # GitLab URL
-npx skills add https://gitlab.com/org/repo
+npx v-skills add https://gitlab.com/org/repo
 
-# Any git URL
-npx skills add git@github.com:vercel-labs/agent-skills.git
+# 任意 git URL
+npx v-skills add git@github.com:vercel-labs/agent-skills.git
 
-# Local path
-npx skills add ./my-local-skills
+# 本地路径
+npx v-skills add ./my-local-skills
 ```
 
-### Options
+### 选项
 
-| Option                    | Description                                                                                                                                        |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `-g, --global`            | Install to user directory instead of project                                                                                                       |
-| `-a, --agent <agents...>` | <!-- agent-names:start -->Target specific agents (e.g., `claude-code`, `codex`). See [Available Agents](#available-agents)<!-- agent-names:end -->                  |
-| `-s, --skill <skills...>` | Install specific skills by name (use `'*'` for all skills)                                                                                         |
-| `-l, --list`              | List available skills without installing                                                                                                           |
-| `--copy`                  | Copy files instead of symlinking to agent directories                                                                                              |
-| `-y, --yes`               | Skip all confirmation prompts                                                                                                                      |
-| `--all`                   | Install all skills to all agents without prompts                                                                                                   |
+| 选项                      | 描述                                          |
+| ---                       | ---                                           |
+| `-g, --global`            | 安装到用户目录而不是项目目录                  |
+| `-s, --skill <skills...>` | 按名称安装特定技能（使用 `'*'` 表示所有技能） |
+| `-l, --list`              | 列出可用技能而不安装                          |
+| `--copy`                  | 复制文件而不是创建到代理目录的符号链接        |
+| `-y, --yes`               | 跳过所有确认提示                              |
+| `--all`                   | 无提示安装所有技能到所有代理                  |
 
-### Examples
+### 示例
 
 ```bash
-# List skills in a repository
-npx skills add vercel-labs/agent-skills --list
+# 列出仓库中的技能
+npx v-skills add vercel-labs/agent-skills --list
 
-# Install specific skills
-npx skills add vercel-labs/agent-skills --skill frontend-design --skill skill-creator
+# 安装特定技能
+npx v-skills add vercel-labs/agent-skills --skill frontend-design --skill skill-creator
 
-# Install a skill with spaces in the name (must be quoted)
-npx skills add owner/repo --skill "Convex Best Practices"
+# 安装名称包含空格的技能（必须加引号）
+npx v-skills add owner/repo --skill "Convex Best Practices"
 
-# Install to specific agents
-npx skills add vercel-labs/agent-skills -a claude-code -a opencode
+# 安装到特定代理
+npx v-skills add vercel-labs/agent-skills -a vjsp
 
-# Non-interactive installation (CI/CD friendly)
-npx skills add vercel-labs/agent-skills --skill frontend-design -g -a claude-code -y
+# 非交互式安装（CI/CD 友好）
+npx v-skills add vercel-labs/agent-skills --skill frontend-design -g -a vjsp -y
 
-# Install all skills from a repo to all agents
-npx skills add vercel-labs/agent-skills --all
+# 将仓库中的所有技能安装到所有代理
+npx v-skills add vercel-labs/agent-skills --all
 
-# Install all skills to specific agents
-npx skills add vercel-labs/agent-skills --skill '*' -a claude-code
+# 将所有技能安装到特定代理
+npx v-skills add vercel-labs/agent-skills --skill '*' -a vjsp
 
-# Install specific skills to all agents
-npx skills add vercel-labs/agent-skills --agent '*' --skill frontend-design
+# 将特定技能安装到所有代理
+npx v-skills add vercel-labs/agent-skills --agent '*' --skill frontend-design
 ```
 
-### Installation Scope
+### 安装范围
 
-| Scope       | Flag      | Location            | Use Case                                      |
-| ----------- | --------- | ------------------- | --------------------------------------------- |
-| **Project** | (default) | `./<agent>/skills/` | Committed with your project, shared with team |
-| **Global**  | `-g`      | `~/<agent>/skills/` | Available across all projects                 |
+| 范围     | 标志   | 位置                | 使用场景                   |
+| -------- | ------ | ------------------- | -------------------------- |
+| **项目** | (默认) | `./<agent>/skills/` | 与项目一起提交，与团队共享 |
+| **全局** | `-g`   | `~/<agent>/skills/` | 在所有项目中可用           |
 
-### Installation Methods
+### 安装方法
 
-When installing interactively, you can choose:
+交互式安装时，您可以选择：
 
-| Method                    | Description                                                                                 |
-| ------------------------- | ------------------------------------------------------------------------------------------- |
-| **Symlink** (Recommended) | Creates symlinks from each agent to a canonical copy. Single source of truth, easy updates. |
-| **Copy**                  | Creates independent copies for each agent. Use when symlinks aren't supported.              |
+| 方法                | 描述                                                         |
+| ------------------- | ------------------------------------------------------------ |
+| **符号链接** (推荐) | 从每个代理创建到规范副本的符号链接。单一事实来源，易于更新。 |
+| **复制**            | 为每个代理创建独立副本。在不支持符号链接时使用。             |
 
-## Other Commands
+## 其他命令
 
-| Command                      | Description                                    |
-| ---------------------------- | ---------------------------------------------- |
-| `npx skills list`            | List installed skills (alias: `ls`)            |
-| `npx skills find [query]`    | Search for skills interactively or by keyword  |
-| `npx skills remove [skills]` | Remove installed skills from agents            |
-| `npx skills check`           | Check for available skill updates              |
-| `npx skills update`          | Update all installed skills to latest versions |
-| `npx skills init [name]`     | Create a new SKILL.md template                 |
+| 命令                           | 描述                           |
+| ------------------------------ | ------------------------------ |
+| `npx v-skills list`            | 列出已安装技能（别名：`ls`）   |
+| `npx v-skills find [query]`    | 交互式或按关键字搜索技能       |
+| `npx v-skills remove [skills]` | 从代理中移除已安装技能         |
+| `npx v-skills check`           | 检查可用的技能更新             |
+| `npx v-skills update`          | 将所有已安装技能更新到最新版本 |
+| `npx v-skills init [name]`     | 创建新的 SKILL.md 模板         |
 
-### `skills list`
+### `v-skills list`
 
-List all installed skills. Similar to `npm ls`.
+列出所有已安装技能。类似于 `npm ls`。
 
 ```bash
-# List all installed skills (project and global)
-npx skills list
+# 列出所有已安装技能（项目和全局）
+npx v-skills list
 
-# List only global skills
-npx skills ls -g
+# 仅列出全局技能
+npx v-skills ls -g
 
-# Filter by specific agents
-npx skills ls -a claude-code -a cursor
+# 按特定代理筛选
+npx v-skills ls -a vjsp
 ```
 
-### `skills find`
+### `v-skills find`
 
-Search for skills interactively or by keyword.
+交互式或按关键字搜索技能。
 
 ```bash
-# Interactive search (fzf-style)
-npx skills find
+# 交互式搜索（fzf 风格）
+npx v-skills find
 
-# Search by keyword
-npx skills find typescript
+# 按关键字搜索
+npx v-skills find typescript
 ```
 
-### `skills check` / `skills update`
+### `v-skills check` / `v-skills update`
 
 ```bash
-# Check if any installed skills have updates
-npx skills check
+# 检查是否有已安装技能有更新
+npx v-skills check
 
-# Update all skills to latest versions
-npx skills update
+# 将所有技能更新到最新版本
+npx v-skills update
 ```
 
-### `skills init`
+### `v-skills init`
 
 ```bash
-# Create SKILL.md in current directory
-npx skills init
+# 在当前目录创建 SKILL.md
+npx v-skills init
 
-# Create a new skill in a subdirectory
-npx skills init my-skill
+# 在子目录中创建新技能
+npx v-skills init my-skill
 ```
 
-### `skills remove`
+### `v-skills remove`
 
-Remove installed skills from agents.
+从代理中移除已安装技能。
 
 ```bash
-# Remove interactively (select from installed skills)
-npx skills remove
+# 交互式移除（从已安装技能中选择）
+npx v-skills remove
 
-# Remove specific skill by name
-npx skills remove web-design-guidelines
+# 按名称移除特定技能
+npx v-skills remove web-design-guidelines
 
-# Remove multiple skills
-npx skills remove frontend-design web-design-guidelines
+# 移除多个技能
+npx v-skills remove frontend-design web-design-guidelines
 
-# Remove from global scope
-npx skills remove --global web-design-guidelines
+# 从全局范围移除
+npx v-skills remove --global web-design-guidelines
 
-# Remove from specific agents only
-npx skills remove --agent claude-code cursor my-skill
+# 仅从特定代理移除
+npx v-skills remove --agent vjsp my-skill
 
-# Remove all installed skills without confirmation
-npx skills remove --all
+# 无确认移除所有已安装技能
+npx v-skills remove --all
 
-# Remove all skills from a specific agent
-npx skills remove --skill '*' -a cursor
+# 从特定代理移除所有技能
+npx v-skills remove --skill '*' -a vjsp
 
-# Remove a specific skill from all agents
-npx skills remove my-skill --agent '*'
+# 从所有代理移除特定技能
+npx v-skills remove my-skill --agent '*'
 
-# Use 'rm' alias
-npx skills rm my-skill
+# 使用 'rm' 别名
+npx v-skills rm my-skill
 ```
 
-| Option         | Description                                      |
-| -------------- | ------------------------------------------------ |
-| `-g, --global` | Remove from global scope (~/) instead of project |
-| `-a, --agent`  | Remove from specific agents (use `'*'` for all)  |
-| `-s, --skill`  | Specify skills to remove (use `'*'` for all)     |
-| `-y, --yes`    | Skip confirmation prompts                        |
-| `--all`        | Shorthand for `--skill '*' --agent '*' -y`       |
+| 选项           | 描述                                    |
+| -------------- | --------------------------------------- |
+| `-g, --global` | 从全局范围（~/）而不是项目移除          |
+| `-a, --agent`  | 移除特定代理（使用 `'*'` 表示所有）     |
+| `-s, --skill`  | 指定要移除的技能（使用 `'*'` 表示所有） |
+| `-y, --yes`    | 跳过确认提示                            |
+| `--all`        | `--skill '*' --agent '*' -y` 的简写     |
 
-## What are Agent Skills?
+## 什么是代理技能？
 
-Agent skills are reusable instruction sets that extend your coding agent's capabilities. They're defined in `SKILL.md`
-files with YAML frontmatter containing a `name` and `description`.
+代理技能是可重用的指令集，用于扩展您的编码代理功能。它们在 `SKILL.md` 文件中定义，包含 YAML 前置元数据，其中包含 `name` 和 `description`。
 
-Skills let agents perform specialized tasks like:
+技能让代理能够执行专门任务，例如：
 
-- Generating release notes from git history
-- Creating PRs following your team's conventions
-- Integrating with external tools (Linear, Notion, etc.)
+- 从 git 历史生成发布说明
+- 按照团队约定创建 PR
+- 与外部工具集成（Linear、Notion 等）
 
-Discover skills at **[skills.sh](https://skills.sh)**
+在 **[skills.sh](https://skills.sh)** 发现技能
 
-## Supported Agents
+## 支持的代理
 
-Skills can be installed to any of these agents:
+技能可以安装到以下任何代理：
 
 <!-- supported-agents:start -->
-| Agent | `--agent` | Project Path | Global Path |
-|-------|-----------|--------------|-------------|
-| Amp, Kimi Code CLI, Replit, Universal | `amp`, `kimi-cli`, `replit`, `universal` | `.agents/skills/` | `~/.config/agents/skills/` |
-| Antigravity | `antigravity` | `.agent/skills/` | `~/.gemini/antigravity/skills/` |
-| Augment | `augment` | `.augment/skills/` | `~/.augment/skills/` |
-| Claude Code | `claude-code` | `.claude/skills/` | `~/.claude/skills/` |
-| OpenClaw | `openclaw` | `skills/` | `~/.openclaw/skills/` |
-| Cline | `cline` | `.agents/skills/` | `~/.agents/skills/` |
-| CodeBuddy | `codebuddy` | `.codebuddy/skills/` | `~/.codebuddy/skills/` |
-| Codex | `codex` | `.agents/skills/` | `~/.codex/skills/` |
-| Command Code | `command-code` | `.commandcode/skills/` | `~/.commandcode/skills/` |
-| Continue | `continue` | `.continue/skills/` | `~/.continue/skills/` |
-| Cortex Code | `cortex` | `.cortex/skills/` | `~/.snowflake/cortex/skills/` |
-| Crush | `crush` | `.crush/skills/` | `~/.config/crush/skills/` |
-| Cursor | `cursor` | `.agents/skills/` | `~/.cursor/skills/` |
-| Droid | `droid` | `.factory/skills/` | `~/.factory/skills/` |
-| Gemini CLI | `gemini-cli` | `.agents/skills/` | `~/.gemini/skills/` |
-| GitHub Copilot | `github-copilot` | `.agents/skills/` | `~/.copilot/skills/` |
-| Goose | `goose` | `.goose/skills/` | `~/.config/goose/skills/` |
-| Junie | `junie` | `.junie/skills/` | `~/.junie/skills/` |
-| iFlow CLI | `iflow-cli` | `.iflow/skills/` | `~/.iflow/skills/` |
-| Kilo Code | `kilo` | `.kilocode/skills/` | `~/.kilocode/skills/` |
-| Kiro CLI | `kiro-cli` | `.kiro/skills/` | `~/.kiro/skills/` |
-| Kode | `kode` | `.kode/skills/` | `~/.kode/skills/` |
-| MCPJam | `mcpjam` | `.mcpjam/skills/` | `~/.mcpjam/skills/` |
-| Mistral Vibe | `mistral-vibe` | `.vibe/skills/` | `~/.vibe/skills/` |
-| Mux | `mux` | `.mux/skills/` | `~/.mux/skills/` |
-| OpenCode | `opencode` | `.agents/skills/` | `~/.config/opencode/skills/` |
-| OpenHands | `openhands` | `.openhands/skills/` | `~/.openhands/skills/` |
-| Pi | `pi` | `.pi/skills/` | `~/.pi/agent/skills/` |
-| Qoder | `qoder` | `.qoder/skills/` | `~/.qoder/skills/` |
-| Qwen Code | `qwen-code` | `.qwen/skills/` | `~/.qwen/skills/` |
-| Roo Code | `roo` | `.roo/skills/` | `~/.roo/skills/` |
-| Trae | `trae` | `.trae/skills/` | `~/.trae/skills/` |
-| Trae CN | `trae-cn` | `.trae/skills/` | `~/.trae-cn/skills/` |
-| Windsurf | `windsurf` | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
-| Zencoder | `zencoder` | `.zencoder/skills/` | `~/.zencoder/skills/` |
-| Neovate | `neovate` | `.neovate/skills/` | `~/.neovate/skills/` |
-| Pochi | `pochi` | `.pochi/skills/` | `~/.pochi/skills/` |
-| AdaL | `adal` | `.adal/skills/` | `~/.adal/skills/` |
+| 代理         | `--agent` | 项目路径        | 全局路径          |
+| ------------ | --------- | --------------- | ----------------- |
+| VJSP-AI-Code | `vjsp`    | `.vjsp/skills/` | `~/.vjsp/skills/` |
 <!-- supported-agents:end -->
 
-> [!NOTE]
-> **Kiro CLI users:** After installing skills, manually add them to your custom agent's `resources` in
-> `.kiro/agents/<agent>.json`:
->
-> ```json
-> {
->   "resources": ["skill://.kiro/skills/**/SKILL.md"]
-> }
-> ```
+CLI 会自动检测您安装了哪些编码代理。如果未检测到任何代理，系统将提示您选择要安装到的代理。
 
-The CLI automatically detects which coding agents you have installed. If none are detected, you'll be prompted to select
-which agents to install to.
+## 创建技能
 
-## Creating Skills
-
-Skills are directories containing a `SKILL.md` file with YAML frontmatter:
+技能是包含带有 YAML 前置元数据的 `SKILL.md` 文件的目录：
 
 ```markdown
 ---
 name: my-skill
-description: What this skill does and when to use it
+description: 此技能的作用以及何时使用它
 ---
 
-# My Skill
+# 我的技能
 
-Instructions for the agent to follow when this skill is activated.
+激活此技能时代理应遵循的指令。
 
-## When to Use
+## 何时使用
 
-Describe the scenarios where this skill should be used.
+描述应使用此技能的场景。
 
-## Steps
+## 步骤
 
-1. First, do this
-2. Then, do that
+1. 首先，执行此操作
+2. 然后，执行该操作
 ```
 
-### Required Fields
+### 必填字段
 
-- `name`: Unique identifier (lowercase, hyphens allowed)
-- `description`: Brief explanation of what the skill does
+- `name`: 唯一标识符（允许小写字母和连字符）
+- `description`: 技能功能的简要说明
 
-### Optional Fields
+### 可选字段
 
-- `metadata.internal`: Set to `true` to hide the skill from normal discovery. Internal skills are only visible and
-  installable when `INSTALL_INTERNAL_SKILLS=1` is set. Useful for work-in-progress skills or skills meant only for
-  internal tooling.
+- `metadata.internal`: 设置为 `true` 以从正常发现中隐藏技能。内部技能仅在设置 `INSTALL_INTERNAL_SKILLS=1` 时可见且可安装。适用于进行中的技能或仅用于内部工具的技能。
 
 ```markdown
 ---
 name: my-internal-skill
-description: An internal skill not shown by default
+description: 默认不显示的内部技能
 metadata:
   internal: true
 ---
 ```
 
-### Skill Discovery
+### 技能发现
 
-The CLI searches for skills in these locations within a repository:
+CLI 在仓库中的以下位置搜索技能：
 
 <!-- skill-discovery:start -->
-- Root directory (if it contains `SKILL.md`)
+- 根目录（如果包含 `SKILL.md`）
 - `skills/`
 - `skills/.curated/`
 - `skills/.experimental/`
 - `skills/.system/`
-- `.agents/skills/`
-- `.agent/skills/`
-- `.augment/skills/`
-- `.claude/skills/`
-- `./skills/`
-- `.codebuddy/skills/`
-- `.commandcode/skills/`
-- `.continue/skills/`
-- `.cortex/skills/`
-- `.crush/skills/`
-- `.factory/skills/`
-- `.goose/skills/`
-- `.junie/skills/`
-- `.iflow/skills/`
-- `.kilocode/skills/`
-- `.kiro/skills/`
-- `.kode/skills/`
-- `.mcpjam/skills/`
-- `.vibe/skills/`
-- `.mux/skills/`
-- `.openhands/skills/`
-- `.pi/skills/`
-- `.qoder/skills/`
-- `.qwen/skills/`
-- `.roo/skills/`
-- `.trae/skills/`
-- `.windsurf/skills/`
-- `.zencoder/skills/`
-- `.neovate/skills/`
-- `.pochi/skills/`
-- `.adal/skills/`
+- `.vjsp/skills/`
 <!-- skill-discovery:end -->
 
-### Plugin Manifest Discovery
+## 兼容性
 
-If `.claude-plugin/marketplace.json` or `.claude-plugin/plugin.json` exists, skills declared in those files are also discovered:
+VJSP-AI-Code 完全支持 [代理技能规范](https://agentskills.io)，包括：
 
-```json
-// .claude-plugin/marketplace.json
-{
-  "metadata": { "pluginRoot": "./plugins" },
-  "plugins": [
-    {
-      "name": "my-plugin",
-      "source": "my-plugin",
-      "skills": ["./skills/review", "./skills/test"]
-    }
-  ]
-}
-```
+- 基本技能
+- `allowed-tools` 配置
+- 钩子功能
 
-This enables compatibility with the [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces) ecosystem.
+## 故障排除
 
-If no skills are found in standard locations, a recursive search is performed.
+### "未找到技能"
 
-## Compatibility
+确保仓库包含有效的 `SKILL.md` 文件，前置元数据中包含 `name` 和 `description`。
 
-Skills are generally compatible across agents since they follow a
-shared [Agent Skills specification](https://agentskills.io). However, some features may be agent-specific:
+### 技能未在代理中加载
 
-| Feature         | OpenCode | OpenHands | Claude Code | Cline | CodeBuddy | Codex | Command Code | Kiro CLI | Cursor | Antigravity | Roo Code | Github Copilot | Amp | OpenClaw | Neovate | Pi  | Qoder | Zencoder |
-| --------------- | -------- | --------- | ----------- | ----- | --------- | ----- | ------------ | -------- | ------ | ----------- | -------- | -------------- | --- | -------- | ------- | --- | ----- | -------- |
-| Basic skills    | Yes      | Yes       | Yes         | Yes   | Yes       | Yes   | Yes          | Yes      | Yes    | Yes         | Yes      | Yes            | Yes | Yes      | Yes     | Yes | Yes   | Yes      |
-| `allowed-tools` | Yes      | Yes       | Yes         | Yes   | Yes       | Yes   | Yes          | No       | Yes    | Yes         | Yes      | Yes            | Yes | Yes      | Yes     | Yes | Yes   | No       |
-| `context: fork` | No       | No        | Yes         | No    | No        | No    | No           | No       | No     | No          | No       | No             | No  | No       | No      | No  | No    | No       |
-| Hooks           | No       | No        | Yes         | Yes   | No        | No    | No           | No       | No     | No          | No       | No             | No  | No       | No      | No  | No    | No       |
+- 验证技能是否安装到正确路径
+- 检查代理文档中的技能加载要求
+- 确保 `SKILL.md` 前置元数据是有效的 YAML
 
-## Troubleshooting
+### 权限错误
 
-### "No skills found"
+确保您对目标目录具有写入权限。
 
-Ensure the repository contains valid `SKILL.md` files with both `name` and `description` in the frontmatter.
+## 相关链接
 
-### Skill not loading in agent
+- [代理技能规范](https://agentskills.io)
+- [技能目录](https://skills.sh)
+- [Vercel 代理技能仓库](https://github.com/vercel-labs/agent-skills)
 
-- Verify the skill was installed to the correct path
-- Check the agent's documentation for skill loading requirements
-- Ensure the `SKILL.md` frontmatter is valid YAML
-
-### Permission errors
-
-Ensure you have write access to the target directory.
-
-## Environment Variables
-
-| Variable                  | Description                                                                |
-| ------------------------- | -------------------------------------------------------------------------- |
-| `INSTALL_INTERNAL_SKILLS` | Set to `1` or `true` to show and install skills marked as `internal: true` |
-| `DISABLE_TELEMETRY`       | Set to disable anonymous usage telemetry                                   |
-| `DO_NOT_TRACK`            | Alternative way to disable telemetry                                       |
-
-```bash
-# Install internal skills
-INSTALL_INTERNAL_SKILLS=1 npx skills add vercel-labs/agent-skills --list
-```
-
-## Telemetry
-
-This CLI collects anonymous usage data to help improve the tool. No personal information is collected.
-
-Telemetry is automatically disabled in CI environments.
-
-## Related Links
-
-- [Agent Skills Specification](https://agentskills.io)
-- [Skills Directory](https://skills.sh)
-- [Amp Skills Documentation](https://ampcode.com/manual#agent-skills)
-- [Antigravity Skills Documentation](https://antigravity.google/docs/skills)
-- [Factory AI / Droid Skills Documentation](https://docs.factory.ai/cli/configuration/skills)
-- [Claude Code Skills Documentation](https://code.claude.com/docs/en/skills)
-- [OpenClaw Skills Documentation](https://docs.openclaw.ai/tools/skills)
-- [Cline Skills Documentation](https://docs.cline.bot/features/skills)
-- [CodeBuddy Skills Documentation](https://www.codebuddy.ai/docs/ide/Features/Skills)
-- [Codex Skills Documentation](https://developers.openai.com/codex/skills)
-- [Command Code Skills Documentation](https://commandcode.ai/docs/skills)
-- [Crush Skills Documentation](https://github.com/charmbracelet/crush?tab=readme-ov-file#agent-skills)
-- [Cursor Skills Documentation](https://cursor.com/docs/context/skills)
-- [Gemini CLI Skills Documentation](https://geminicli.com/docs/cli/skills/)
-- [GitHub Copilot Agent Skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)
-- [iFlow CLI Skills Documentation](https://platform.iflow.cn/en/cli/examples/skill)
-- [Kimi Code CLI Skills Documentation](https://moonshotai.github.io/kimi-cli/en/customization/skills.html)
-- [Kiro CLI Skills Documentation](https://kiro.dev/docs/cli/custom-agents/configuration-reference/#skill-resources)
-- [Kode Skills Documentation](https://github.com/shareAI-lab/kode/blob/main/docs/skills.md)
-- [OpenCode Skills Documentation](https://opencode.ai/docs/skills)
-- [Qwen Code Skills Documentation](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/)
-- [OpenHands Skills Documentation](https://docs.openhands.ai/modules/usage/how-to/using-skills)
-- [Pi Skills Documentation](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/skills.md)
-- [Qoder Skills Documentation](https://docs.qoder.com/cli/Skills)
-- [Replit Skills Documentation](https://docs.replit.com/replitai/skills)
-- [Roo Code Skills Documentation](https://docs.roocode.com/features/skills)
-- [Trae Skills Documentation](https://docs.trae.ai/ide/skills)
-- [Vercel Agent Skills Repository](https://github.com/vercel-labs/agent-skills)
-
-## License
+## 许可证
 
 MIT

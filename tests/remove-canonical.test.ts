@@ -29,11 +29,9 @@ describe('removeCommand canonical protection', () => {
     // Default skills dir is .agents/skills
     await mkdir(join(tempDir, '.agents/skills'), { recursive: true });
 
-    // Setup two agents that use different dirs
-    // Claude uses .claude/skills
-    await mkdir(join(tempDir, '.claude/skills'), { recursive: true });
-    // Continue uses .continue/skills
-    await mkdir(join(tempDir, '.continue/skills'), { recursive: true });
+    // Setup agent directory
+    // VJSP uses .vjsp/skills
+    await mkdir(join(tempDir, '.vjsp/skills'), { recursive: true });
   });
 
   afterEach(async () => {
@@ -44,62 +42,52 @@ describe('removeCommand canonical protection', () => {
   it('should NOT remove canonical storage if other agents still have the skill installed', async () => {
     const skillName = 'test-skill';
     const canonicalPath = join(tempDir, '.agents/skills', skillName);
-    const claudePath = join(tempDir, '.claude/skills', skillName);
-    const continuePath = join(tempDir, '.continue/skills', skillName);
+    const vjspPath = join(tempDir, '.vjsp/skills', skillName);
 
     // 1. Create canonical storage
     await mkdir(canonicalPath, { recursive: true });
     await writeFile(join(canonicalPath, 'SKILL.md'), '# Test');
 
-    // 2. Install (symlink) to Claude and Continue
-    await symlink(canonicalPath, claudePath, 'junction');
-    await symlink(canonicalPath, continuePath, 'junction');
+    // 2. Install (symlink) to VJSP
+    await symlink(canonicalPath, vjspPath, 'junction');
 
     // Verify setup
-    expect(
-      (await lstat(claudePath)).isSymbolicLink() || (await lstat(claudePath)).isDirectory()
-    ).toBe(true);
-    expect(
-      (await lstat(continuePath)).isSymbolicLink() || (await lstat(continuePath)).isDirectory()
-    ).toBe(true);
+    expect((await lstat(vjspPath)).isSymbolicLink() || (await lstat(vjspPath)).isDirectory()).toBe(
+      true
+    );
 
-    // Mock agents: Claude and Continue are installed
-    vi.mocked(agentsModule.detectInstalledAgents).mockResolvedValue(['claude-code', 'continue']);
+    // Mock agents: VJSP is installed
+    vi.mocked(agentsModule.detectInstalledAgents).mockResolvedValue(['vjsp']);
 
-    // 3. Remove from Claude only
-    // -a claude-code
-    await removeCommand([skillName], { agent: ['claude-code'], yes: true });
+    // 3. Remove from VJSP
+    // -a vjsp
+    await removeCommand([skillName], { agent: ['vjsp'], yes: true });
 
     // 4. Verify results
-    // Claude path should be gone
-    await expect(lstat(claudePath)).rejects.toThrow();
+    // VJSP path should be gone
+    await expect(lstat(vjspPath)).rejects.toThrow();
 
-    // Canonical path SHOULD STILL EXIST because Continue uses it
+    // Canonical path SHOULD STILL EXIST because it's the canonical storage
     expect((await lstat(canonicalPath)).isDirectory()).toBe(true);
-
-    // Continue path should still be valid
-    expect(
-      (await lstat(continuePath)).isSymbolicLink() || (await lstat(continuePath)).isDirectory()
-    ).toBe(true);
   });
 
   it('should remove canonical storage if NO other agents are using it', async () => {
     const skillName = 'test-skill-2';
     const canonicalPath = join(tempDir, '.agents/skills', skillName);
-    const claudePath = join(tempDir, '.claude/skills', skillName);
+    const vjspPath = join(tempDir, '.vjsp/skills', skillName);
 
     await mkdir(canonicalPath, { recursive: true });
     await writeFile(join(canonicalPath, 'SKILL.md'), '# Test');
-    await symlink(canonicalPath, claudePath, 'junction');
+    await symlink(canonicalPath, vjspPath, 'junction');
 
-    // Mock agents: Only Claude is installed
-    vi.mocked(agentsModule.detectInstalledAgents).mockResolvedValue(['claude-code']);
+    // Mock agents: Only VJSP is installed
+    vi.mocked(agentsModule.detectInstalledAgents).mockResolvedValue(['vjsp']);
 
-    // Remove from Claude
-    await removeCommand([skillName], { agent: ['claude-code'], yes: true });
+    // Remove from VJSP
+    await removeCommand([skillName], { agent: ['vjsp'], yes: true });
 
     // Both should be gone
-    await expect(lstat(claudePath)).rejects.toThrow();
+    await expect(lstat(vjspPath)).rejects.toThrow();
     await expect(lstat(canonicalPath)).rejects.toThrow();
   });
 });

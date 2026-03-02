@@ -38,14 +38,7 @@ import {
   getNonUniversalAgents,
   isUniversalAgent,
 } from './agents.ts';
-import {
-  track,
-  setVersion,
-  fetchAuditData,
-  type AuditResponse,
-  type SkillAuditData,
-  type PartnerAudit,
-} from './telemetry.ts';
+
 import { wellKnownProvider, type WellKnownSkill } from './providers/index.ts';
 import {
   addSkillToLock,
@@ -57,95 +50,9 @@ import {
 } from './skill-lock.ts';
 import { addSkillToLocalLock, computeSkillFolderHash } from './local-lock.ts';
 import type { Skill, AgentType } from './types.ts';
-import packageJson from '../package.json' with { type: 'json' };
-export function initTelemetry(version: string): void {
-  setVersion(version);
-}
+import packageJson from '../package.json' assert { type: 'json' };
 
-// ─── Security Advisory ───
-
-function riskLabel(risk: string): string {
-  switch (risk) {
-    case 'critical':
-      return pc.red(pc.bold('Critical Risk'));
-    case 'high':
-      return pc.red('High Risk');
-    case 'medium':
-      return pc.yellow('Med Risk');
-    case 'low':
-      return pc.green('Low Risk');
-    case 'safe':
-      return pc.green('Safe');
-    default:
-      return pc.dim('--');
-  }
-}
-
-function socketLabel(audit: PartnerAudit | undefined): string {
-  if (!audit) return pc.dim('--');
-  const count = audit.alerts ?? 0;
-  return count > 0 ? pc.red(`${count} alert${count !== 1 ? 's' : ''}`) : pc.green('0 alerts');
-}
-
-/** Pad a string to a given visible width (ignoring ANSI escape codes). */
-function padEnd(str: string, width: number): string {
-  // Strip ANSI codes to measure visible length
-  const visible = str.replace(/\x1b\[[0-9;]*m/g, '');
-  const pad = Math.max(0, width - visible.length);
-  return str + ' '.repeat(pad);
-}
-
-/**
- * Render a compact security table showing partner audit results.
- * Returns the lines to display, or empty array if no data.
- */
-function buildSecurityLines(
-  auditData: AuditResponse | null,
-  skills: Array<{ slug: string; displayName: string }>,
-  source: string
-): string[] {
-  if (!auditData) return [];
-
-  // Check if we have any audit data at all
-  const hasAny = skills.some((s) => {
-    const data = auditData[s.slug];
-    return data && Object.keys(data).length > 0;
-  });
-  if (!hasAny) return [];
-
-  // Compute column width for skill names
-  const nameWidth = Math.min(Math.max(...skills.map((s) => s.displayName.length)), 36);
-
-  // Header
-  const lines: string[] = [];
-  const header =
-    padEnd('', nameWidth + 2) +
-    padEnd(pc.dim('Gen'), 18) +
-    padEnd(pc.dim('Socket'), 18) +
-    pc.dim('Snyk');
-  lines.push(header);
-
-  // Rows
-  for (const skill of skills) {
-    const data = auditData[skill.slug];
-    const name =
-      skill.displayName.length > nameWidth
-        ? skill.displayName.slice(0, nameWidth - 1) + '\u2026'
-        : skill.displayName;
-
-    const ath = data?.ath ? riskLabel(data.ath.risk) : pc.dim('--');
-    const socket = data?.socket ? socketLabel(data.socket) : pc.dim('--');
-    const snyk = data?.snyk ? riskLabel(data.snyk.risk) : pc.dim('--');
-
-    lines.push(padEnd(pc.cyan(name), nameWidth + 2) + padEnd(ath, 18) + padEnd(socket, 18) + snyk);
-  }
-
-  // Footer link
-  lines.push('');
-  lines.push(`${pc.dim('Details:')} ${pc.dim(`https://skills.sh/${source}`)}`);
-
-  return lines;
-}
+// Security advisory functionality removed along with telemetry
 
 /**
  * Shortens a path for display: replaces homedir with ~ and cwd with .
@@ -309,7 +216,7 @@ export async function promptForAgents(
   const validAgents = choices.map((c) => c.value);
 
   // Default agents to pre-select when no valid history exists
-  const defaultAgents: AgentType[] = ['claude-code', 'opencode', 'codex'];
+  const defaultAgents: AgentType[] = ['vjsp'];
   const defaultValues = defaultAgents.filter((a) => validAgents.includes(a));
 
   let initialValues: AgentType[] = [];
@@ -406,7 +313,6 @@ async function selectAgentsInteractive(options: {
 }
 
 const version = packageJson.version;
-setVersion(version);
 
 export interface AddOptions {
   global?: boolean;
@@ -748,20 +654,7 @@ async function handleWellKnownSkills(
     skillFiles[skill.installName] = skill.sourceUrl;
   }
 
-  // Skip telemetry for private GitHub repos
-  const isPrivate = await isSourcePrivate(sourceIdentifier);
-  if (isPrivate !== true) {
-    // Only send telemetry if repo is public (isPrivate === false) or we can't determine (null for non-GitHub sources)
-    track({
-      event: 'install',
-      source: sourceIdentifier,
-      skills: selectedSkills.map((s) => s.installName).join(','),
-      agents: targetAgents.join(','),
-      ...(installGlobally && { global: '1' }),
-      skillFiles: JSON.stringify(skillFiles),
-      sourceType: 'well-known',
-    });
-  }
+  // Telemetry functionality removed
 
   // Add to skill lock file for update tracking (only for global installs)
   if (successful.length > 0 && installGlobally) {
@@ -995,7 +888,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
         if (skill.pluginName) {
           const group = skill.pluginName;
           if (!groupedSkills[group]) groupedSkills[group] = [];
-          groupedSkills[group].push(skill);
+          groupedSkills[group]!.push(skill);
         } else {
           ungroupedSkills.push(skill);
         }
@@ -1128,13 +1021,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
 
     // Kick off security audit fetch early (non-blocking) so it runs
     // in parallel with agent selection, scope, and mode prompts.
-    const ownerRepoForAudit = getOwnerRepo(parsed);
-    const auditPromise = ownerRepoForAudit
-      ? fetchAuditData(
-          ownerRepoForAudit,
-          selectedSkills.map((s) => getSkillDisplayName(s))
-        )
-      : Promise.resolve(null);
+    // Audit functionality removed along with telemetry
 
     let targetAgents: AgentType[];
     const validAgents = Object.keys(agents);
@@ -1298,7 +1185,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
       if (skill.pluginName) {
         const group = skill.pluginName;
         if (!groupedSummary[group]) groupedSummary[group] = [];
-        groupedSummary[group].push(skill);
+        groupedSummary[group]!.push(skill);
       } else {
         ungroupedSummary.push(skill);
       }
@@ -1350,26 +1237,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
     console.log();
     p.note(summaryLines.join('\n'), 'Installation Summary');
 
-    // Await and display security audit results (started earlier in parallel)
-    // Wrapped in try/catch so a failed audit fetch never blocks installation.
-    try {
-      const auditData = await auditPromise;
-      if (auditData && ownerRepoForAudit) {
-        const securityLines = buildSecurityLines(
-          auditData,
-          selectedSkills.map((s) => ({
-            slug: getSkillDisplayName(s),
-            displayName: getSkillDisplayName(s),
-          })),
-          ownerRepoForAudit
-        );
-        if (securityLines.length > 0) {
-          p.note(securityLines.join('\n'), 'Security Risk Assessments');
-        }
-      }
-    } catch {
-      // Silently skip — security info is advisory only
-    }
+    // Security audit functionality removed along with telemetry
 
     if (!options.yes) {
       const confirmed = await p.confirm({ message: 'Proceed with installation?' });
@@ -1427,52 +1295,22 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
         relativePath = 'SKILL.md';
       } else if (tempDir && skill.path.startsWith(tempDir + sep)) {
         // Compute path relative to repo root (tempDir), not search path
-        // Use forward slashes for telemetry (URL-style paths)
         relativePath =
           skill.path
             .slice(tempDir.length + 1)
             .split(sep)
             .join('/') + '/SKILL.md';
       } else {
-        // Local path - skip telemetry for local installs
+        // Local path - skip for local installs
         continue;
       }
       skillFiles[skill.name] = relativePath;
     }
 
-    // Normalize source to owner/repo format for telemetry
+    // Normalize source to owner/repo format
     const normalizedSource = getOwnerRepo(parsed);
 
-    // Only track if we have a valid remote source and it's not a private repo
-    if (normalizedSource) {
-      const ownerRepo = parseOwnerRepo(normalizedSource);
-      if (ownerRepo) {
-        // Check if repo is private - skip telemetry for private repos
-        const isPrivate = await isRepoPrivate(ownerRepo.owner, ownerRepo.repo);
-        // Only send telemetry if repo is public (isPrivate === false)
-        // If we can't determine (null), err on the side of caution and skip telemetry
-        if (isPrivate === false) {
-          track({
-            event: 'install',
-            source: normalizedSource,
-            skills: selectedSkills.map((s) => s.name).join(','),
-            agents: targetAgents.join(','),
-            ...(installGlobally && { global: '1' }),
-            skillFiles: JSON.stringify(skillFiles),
-          });
-        }
-      } else {
-        // If we can't parse owner/repo, still send telemetry (for non-GitHub sources)
-        track({
-          event: 'install',
-          source: normalizedSource,
-          skills: selectedSkills.map((s) => s.name).join(','),
-          agents: targetAgents.join(','),
-          ...(installGlobally && { global: '1' }),
-          skillFiles: JSON.stringify(skillFiles),
-        });
-      }
-    }
+    // Telemetry functionality removed
 
     // Add to skill lock file for update tracking (only for global installs)
     if (successful.length > 0 && installGlobally && normalizedSource) {
@@ -1546,7 +1384,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
             const group = r.pluginName;
             if (!groupedResults[group]) groupedResults[group] = [];
             // We'll store just one entry per skill here to drive the loop
-            groupedResults[group].push(r);
+            groupedResults[group]!.push(r);
           } else {
             ungroupedResults.push(r);
           }
@@ -1680,7 +1518,7 @@ async function promptForFindSkills(
     if (dismissed) return;
 
     // Check if find-skills is already installed
-    const findSkillsInstalled = await isSkillInstalled('find-skills', 'claude-code', {
+    const findSkillsInstalled = await isSkillInstalled('find-skills', 'vjsp', {
       global: true,
     });
     if (findSkillsInstalled) {
@@ -1704,8 +1542,8 @@ async function promptForFindSkills(
       // Install find-skills to the same agents the user selected, excluding replit
       await dismissPrompt('findSkillsPrompt');
 
-      // Filter out replit from target agents
-      const findSkillsAgents = targetAgents?.filter((a) => a !== 'replit');
+      // Filter out replit from target agents (replit is not in AgentType, so no filtering needed)
+      const findSkillsAgents = targetAgents;
 
       // Skip if no valid agents remain after filtering
       if (!findSkillsAgents || findSkillsAgents.length === 0) {

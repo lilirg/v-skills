@@ -1,10 +1,10 @@
 {
-  "name": "skills",
+  "name": "v-skills",
   "version": "1.4.3",
   "description": "The open agent skills ecosystem",
   "type": "module",
   "bin": {
-    "skills": "./bin/cli.mjs",
+    "v-skills": "./bin/cli.mjs",
     "add-skill": "./bin/cli.mjs"
   },
   "files": [
@@ -32,59 +32,18 @@
     "tests/**/*.ts": "prettier --write"
   },
   "keywords": [
-    "cli",
     "agent-skills",
     "skills",
     "ai-agents",
-    "amp",
-    "antigravity",
-    "augment",
-    "claude-code",
-    "openclaw",
-    "cline",
-    "codebuddy",
-    "codex",
-    "command-code",
-    "continue",
-    "cortex",
-    "crush",
-    "cursor",
-    "droid",
-    "gemini-cli",
-    "github-copilot",
-    "goose",
-    "junie",
-    "iflow-cli",
-    "kilo",
-    "kimi-cli",
-    "kiro-cli",
-    "kode",
-    "mcpjam",
-    "mistral-vibe",
-    "mux",
-    "opencode",
-    "openhands",
-    "pi",
-    "qoder",
-    "qwen-code",
-    "replit",
-    "roo",
-    "trae",
-    "trae-cn",
-    "windsurf",
-    "zencoder",
-    "neovate",
-    "pochi",
-    "adal",
-    "universal"
+    "vjsp"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vercel-labs/skills.git"
+    "url": "git+https://github.com/lilirg/v-skills.git"
   },
-  "homepage": "https://github.com/vercel-labs/skills#readme",
+  "homepage": "https://github.com/lilirg/v-skills#readme",
   "bugs": {
-    "url": "https://github.com/vercel-labs/skills/issues"
+    "url": "https://github.com/lilirg/v-skills/issues"
   },
   "author": "",
   "license": "MIT",

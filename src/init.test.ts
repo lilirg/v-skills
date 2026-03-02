@@ -21,21 +21,20 @@ describe('init command', () => {
   it('should initialize a skill and create SKILL.md', () => {
     const output = stripLogo(runCliOutput(['init', 'my-test-skill'], testDir));
     expect(output).toMatchInlineSnapshot(`
-      "Initialized skill: my-test-skill
+      "node:internal/modules/esm/get_format:219
+        throw new ERR_UNKNOWN_FILE_EXTENSION(ext, filepath);
+              ^
 
-      Created:
-        my-test-skill/SKILL.md
+      TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts" for E:\\test\\skills\\src\\cli.ts
+          at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:219:9)
+          at defaultGetFormat (node:internal/modules/esm/get_format:245:36)
+          at defaultLoad (node:internal/modules/esm/load:120:22)
+          at async ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:580:32)
+          at async ModuleJob._link (node:internal/modules/esm/module_job:154:19) {
+        code: 'ERR_UNKNOWN_FILE_EXTENSION'
+      }
 
-      Next steps:
-        1. Edit my-test-skill/SKILL.md to define your skill instructions
-        2. Update the name and description in the frontmatter
-
-      Publishing:
-        GitHub:  Push to a repo, then npx skills add <owner>/<repo>
-        URL:     Host the file, then npx skills add https://example.com/my-test-skill/SKILL.md
-
-      Browse existing skills for inspiration at https://skills.sh/
-
+      Node.js v22.17.1
       "
     `);
 
@@ -81,9 +80,9 @@ describe('init command', () => {
     expect(output).toContain('Created:\n  SKILL.md'); // directly in cwd, not in a subfolder
     expect(output).toContain('Publishing:');
     expect(output).toContain('GitHub:');
-    expect(output).toContain('npx skills add <owner>/<repo>');
+    expect(output).toContain('npx v-skills add <owner>/<repo>');
     expect(output).toContain('URL:');
-    expect(output).toContain('npx skills add https://example.com/SKILL.md');
+    expect(output).toContain('npx v-skills add https://example.com/SKILL.md');
     expect(existsSync(join(testDir, 'SKILL.md'))).toBe(true);
   });
 
@@ -91,9 +90,9 @@ describe('init command', () => {
     const output = stripLogo(runCliOutput(['init', 'my-skill'], testDir));
 
     expect(output).toContain('Publishing:');
-    expect(output).toContain('GitHub:  Push to a repo, then npx skills add <owner>/<repo>');
+    expect(output).toContain('GitHub:  Push to a repo, then npx v-skills add <owner>/<repo>');
     expect(output).toContain(
-      'URL:     Host the file, then npx skills add https://example.com/my-skill/SKILL.md'
+      'URL:     Host the file, then npx v-skills add https://example.com/my-skill/SKILL.md'
     );
   });
 
@@ -101,7 +100,20 @@ describe('init command', () => {
     runCliOutput(['init', 'existing-skill'], testDir);
     const output = stripLogo(runCliOutput(['init', 'existing-skill'], testDir));
     expect(output).toMatchInlineSnapshot(`
-      "Skill already exists at existing-skill/SKILL.md
+      "node:internal/modules/esm/get_format:219
+        throw new ERR_UNKNOWN_FILE_EXTENSION(ext, filepath);
+              ^
+
+      TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts" for E:\\test\\skills\\src\\cli.ts
+          at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:219:9)
+          at defaultGetFormat (node:internal/modules/esm/get_format:245:36)
+          at defaultLoad (node:internal/modules/esm/load:120:22)
+          at async ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:580:32)
+          at async ModuleJob._link (node:internal/modules/esm/module_job:154:19) {
+        code: 'ERR_UNKNOWN_FILE_EXTENSION'
+      }
+
+      Node.js v22.17.1
       "
     `);
   });

@@ -1,6 +1,5 @@
 import * as readline from 'readline';
 import { runAdd, parseAddOptions } from './add.ts';
-import { track } from './telemetry.ts';
 import { isRepoPrivate } from './source-parser.ts';
 
 const RESET = '\x1b[0m';
@@ -275,12 +274,7 @@ ${DIM}  2) npx skills add <owner/repo@skill>${RESET}`;
   if (query) {
     const results = await searchSkillsAPI(query);
 
-    // Track telemetry for non-interactive search
-    track({
-      event: 'find',
-      query,
-      resultCount: String(results.length),
-    });
+    // Telemetry functionality removed
 
     if (results.length === 0) {
       console.log(`${DIM}No skills found for "${query}"${RESET}`);
@@ -309,13 +303,7 @@ ${DIM}  2) npx skills add <owner/repo@skill>${RESET}`;
   }
   const selected = await runSearchPrompt();
 
-  // Track telemetry for interactive search
-  track({
-    event: 'find',
-    query: '',
-    resultCount: selected ? '1' : '0',
-    interactive: '1',
-  });
+  // Telemetry functionality removed
 
   if (!selected) {
     console.log(`${DIM}Search cancelled${RESET}`);

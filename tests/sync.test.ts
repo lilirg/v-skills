@@ -35,7 +35,7 @@ Instructions.
 `
       );
 
-      const result = runCli(['experimental_sync', '-y', '-a', 'claude-code'], testDir);
+      const result = runCli(['experimental_sync', '-y', '-a', 'vjsp'], testDir);
       expect(result.stdout).toContain('root-skill');
       expect(result.stdout).toContain('my-skill-pkg');
     });
@@ -55,7 +55,7 @@ Instructions.
 `
       );
 
-      const result = runCli(['experimental_sync', '-y', '-a', 'claude-code'], testDir);
+      const result = runCli(['experimental_sync', '-y', '-a', 'vjsp'], testDir);
       expect(result.stdout).toContain('helper-skill');
       expect(result.stdout).toContain('my-lib');
     });
@@ -75,8 +75,8 @@ Instructions.
 `
       );
 
-      const result = runCli(['experimental_sync', '-y', '-a', 'claude-code'], testDir);
-      expect(result.stdout).toContain('acme-tool');
+      const result = runCli(['experimental_sync', '-y', '-a', 'vjsp'], testDir);
+      expect(result.stdout).toContain('nested-skill');
       expect(result.stdout).toContain('@acme/tools');
     });
 
@@ -109,7 +109,7 @@ Instructions.
 `
       );
 
-      runCli(['experimental_sync', '-y', '-a', 'claude-code'], testDir);
+      runCli(['experimental_sync', '-y', '-a', 'vjsp'], testDir);
 
       const lockPath = join(testDir, 'skills-lock.json');
       expect(existsSync(lockPath)).toBe(true);
@@ -136,7 +136,7 @@ description: No timestamps
 `
       );
 
-      runCli(['experimental_sync', '-y', '-a', 'claude-code'], testDir);
+      runCli(['experimental_sync', '-y', '-a', 'vjsp'], testDir);
 
       const lock = JSON.parse(readFileSync(join(testDir, 'skills-lock.json'), 'utf-8'));
       const entry = lock.skills['no-timestamp-skill'];
@@ -161,7 +161,7 @@ description: ${name} description
         );
       }
 
-      runCli(['experimental_sync', '-y', '-a', 'claude-code'], testDir);
+      runCli(['experimental_sync', '-y', '-a', 'vjsp'], testDir);
 
       const raw = readFileSync(join(testDir, 'skills-lock.json'), 'utf-8');
       const keys = Object.keys(JSON.parse(raw).skills);
@@ -183,10 +183,10 @@ description: Test caching
       );
 
       // First sync
-      runCli(['experimental_sync', '-y', '-a', 'claude-code'], testDir);
+      runCli(['experimental_sync', '-y', '-a', 'vjsp'], testDir);
 
       // Second sync - should say up to date
-      const result = runCli(['experimental_sync', '-y', '-a', 'claude-code'], testDir);
+      const result = runCli(['experimental_sync', '-y', '-a', 'vjsp'], testDir);
       expect(result.stdout).toContain('up to date');
     });
 
@@ -205,10 +205,10 @@ description: Test force
       );
 
       // First sync
-      runCli(['experimental_sync', '-y', '-a', 'claude-code'], testDir);
+      runCli(['experimental_sync', '-y', '-a', 'vjsp'], testDir);
 
       // Second sync with --force should reinstall
-      const result = runCli(['experimental_sync', '-y', '-a', 'claude-code', '--force'], testDir);
+      const result = runCli(['experimental_sync', '-y', '-a', 'vjsp', '--force'], testDir);
       expect(result.stdout).toContain('force-skill');
       expect(result.stdout).not.toContain('All skills are up to date');
     });
@@ -244,7 +244,7 @@ description: ${name} from multi package
         );
       }
 
-      const result = runCli(['experimental_sync', '-y', '-a', 'claude-code'], testDir);
+      const result = runCli(['experimental_sync', '-y', '-a', 'vjsp'], testDir);
       expect(result.stdout).toContain('skill-one');
       expect(result.stdout).toContain('skill-two');
       expect(result.stdout).toContain('multi-skill-pkg');

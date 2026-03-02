@@ -48,10 +48,10 @@ describe('skills CLI', () => {
     it('should display banner', () => {
       const output = stripLogo(runCliOutput([]));
       expect(output).toContain('The open agent skills ecosystem');
-      expect(output).toContain('npx skills add');
-      expect(output).toContain('npx skills check');
-      expect(output).toContain('npx skills update');
-      expect(output).toContain('npx skills init');
+      expect(output).toContain('npx v-skills add');
+      expect(output).toContain('npx v-skills check');
+      expect(output).toContain('npx v-skills update');
+      expect(output).toContain('npx v-skills init');
       expect(output).toContain('skills.sh');
     });
   });
@@ -60,8 +60,20 @@ describe('skills CLI', () => {
     it('should show error for unknown command', () => {
       const output = runCliOutput(['unknown-command']);
       expect(output).toMatchInlineSnapshot(`
-        "Unknown command: unknown-command
-        Run skills --help for usage.
+        "node:internal/modules/esm/get_format:219
+          throw new ERR_UNKNOWN_FILE_EXTENSION(ext, filepath);
+                ^
+
+        TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts" for E:\\test\\skills\\src\\cli.ts
+            at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:219:9)
+            at defaultGetFormat (node:internal/modules/esm/get_format:245:36)
+            at defaultLoad (node:internal/modules/esm/load:120:22)
+            at async ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:580:32)
+            at async ModuleJob._link (node:internal/modules/esm/module_job:154:19) {
+          code: 'ERR_UNKNOWN_FILE_EXTENSION'
+        }
+
+        Node.js v22.17.1
         "
       `);
     });

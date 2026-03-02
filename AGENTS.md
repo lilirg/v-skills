@@ -10,16 +10,16 @@ This file provides guidance to AI coding agents working on the `skills` CLI code
 
 | Command                       | Description                                         |
 | ----------------------------- | --------------------------------------------------- |
-| `skills`                      | Show banner with available commands                 |
-| `skills add <pkg>`            | Install skills from git repos, URLs, or local paths |
-| `skills experimental_install` | Restore skills from skills-lock.json                |
-| `skills experimental_sync`    | Sync skills from node_modules into agent dirs       |
-| `skills list`                 | List installed skills (alias: `ls`)                 |
-| `skills check`                | Check for available skill updates                   |
-| `skills update`               | Update all skills to latest versions                |
-| `skills init [name]`          | Create a new SKILL.md template                      |
+| `v-skills`                      | Show banner with available commands                 |
+| `v-skills add <pkg>`            | Install skills from git repos, URLs, or local paths |
+| `v-skills experimental_install` | Restore skills from skills-lock.json                |
+| `v-skills experimental_sync`    | Sync skills from node_modules into agent dirs       |
+| `v-skills list`                 | List installed skills (alias: `ls`)                 |
+| `v-skills check`                | Check for available skill updates                   |
+| `v-skills update`               | Update all skills to latest versions                |
+| `v-skills init [name]`          | Create a new SKILL.md template                      |
 
-Aliases: `skills a` works for `add`. `skills i`, `skills install` (no args) restore from `skills-lock.json`. `skills ls` works for `list`. `skills experimental_install` restores from `skills-lock.json`. `skills experimental_sync` crawls `node_modules` for skills.
+Aliases: `v-skills a` works for `add`. `v-skills i`, `v-skills install` (no args) restore from `skills-lock.json`. `v-skills ls` works for `list`. `v-skills experimental_install` restores from `skills-lock.json`. `v-skills experimental_sync` crawls `node_modules` for skills.
 
 ## Architecture
 
@@ -64,7 +64,7 @@ tests/
 
 ## Update Checking System
 
-### How `skills check` and `skills update` Work
+### How `v-skills check` and `v-skills update` Work
 
 1. Read `~/.agents/.skill-lock.json` for installed skills
 2. For each skill, get `skillFolderHash` from lock file
@@ -80,7 +80,7 @@ tests/
 
 ### Why `forceRefresh: true`?
 
-Both `check` and `update` always send `forceRefresh: true`. This ensures the API fetches fresh content from GitHub rather than using its Redis cache.
+Both `v-skills check` and `v-skills update` always send `forceRefresh: true`. This ensures the API fetches fresh content from GitHub rather than using its Redis cache.
 
 **Without forceRefresh:** Users saw phantom "updates available" due to stale cached hashes. The fix was to always fetch fresh.
 
@@ -96,10 +96,10 @@ If reading an older lock file version, it's wiped. Users must reinstall skills t
 
 | Feature                    | Implementation                              |
 | -------------------------- | ------------------------------------------- |
-| `skills add`               | `src/add.ts` - full implementation          |
-| `skills experimental_sync` | `src/sync.ts` - crawl node_modules          |
-| `skills check`             | `POST /check-updates` API                   |
-| `skills update`            | `POST /check-updates` + reinstall per skill |
+| `v-skills add`               | `src/add.ts` - full implementation          |
+| `v-skills experimental_sync` | `src/sync.ts` - crawl node_modules          |
+| `v-skills check`             | `POST /check-updates` API                   |
+| `v-skills update`            | `POST /check-updates` + reinstall per skill |
 
 ## Development
 

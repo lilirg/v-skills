@@ -1,45 +1,4 @@
-export type AgentType =
-  | 'amp'
-  | 'antigravity'
-  | 'augment'
-  | 'claude-code'
-  | 'openclaw'
-  | 'cline'
-  | 'codebuddy'
-  | 'codex'
-  | 'command-code'
-  | 'continue'
-  | 'cortex'
-  | 'crush'
-  | 'cursor'
-  | 'droid'
-  | 'gemini-cli'
-  | 'github-copilot'
-  | 'goose'
-  | 'iflow-cli'
-  | 'junie'
-  | 'kilo'
-  | 'kimi-cli'
-  | 'kiro-cli'
-  | 'kode'
-  | 'mcpjam'
-  | 'mistral-vibe'
-  | 'mux'
-  | 'neovate'
-  | 'opencode'
-  | 'openhands'
-  | 'pi'
-  | 'qoder'
-  | 'qwen-code'
-  | 'replit'
-  | 'roo'
-  | 'trae'
-  | 'trae-cn'
-  | 'windsurf'
-  | 'zencoder'
-  | 'pochi'
-  | 'adal'
-  | 'universal';
+export type AgentType = 'vjsp';
 
 export interface Skill {
   name: string;
@@ -89,7 +48,7 @@ export interface RemoteSkill {
   sourceUrl: string;
   /** The provider that fetched this skill */
   providerId: string;
-  /** Source identifier for telemetry (e.g., "mintlify.com") */
+  /** Source identifier (e.g., "mintlify.com") */
   sourceIdentifier: string;
   /** Any additional metadata from frontmatter */
   metadata?: Record<string, unknown>;
