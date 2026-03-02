@@ -80,9 +80,9 @@ describe('init command', () => {
     expect(output).toContain('Created:\n  SKILL.md'); // directly in cwd, not in a subfolder
     expect(output).toContain('Publishing:');
     expect(output).toContain('GitHub:');
-    expect(output).toContain('npx v-skills add <owner>/<repo>');
+    expect(output).toContain('npx vjsp-skills add <owner>/<repo>');
     expect(output).toContain('URL:');
-    expect(output).toContain('npx v-skills add https://example.com/SKILL.md');
+    expect(output).toContain('npx vjsp-skills add https://example.com/SKILL.md');
     expect(existsSync(join(testDir, 'SKILL.md'))).toBe(true);
   });
 
@@ -90,9 +90,9 @@ describe('init command', () => {
     const output = stripLogo(runCliOutput(['init', 'my-skill'], testDir));
 
     expect(output).toContain('Publishing:');
-    expect(output).toContain('GitHub:  Push to a repo, then npx v-skills add <owner>/<repo>');
+    expect(output).toContain('GitHub:  Push to a repo, then npx vjsp-skills add <owner>/<repo>');
     expect(output).toContain(
-      'URL:     Host the file, then npx v-skills add https://example.com/my-skill/SKILL.md'
+      'URL:     Host the file, then npx vjsp-skills add https://example.com/my-skill/SKILL.md'
     );
   });
 

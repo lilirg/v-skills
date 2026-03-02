@@ -127,7 +127,7 @@ export async function runList(args: string[]): Promise<void> {
       if (!groupedSkills[group]) {
         groupedSkills[group] = [];
       }
-      groupedSkills[group].push(skill);
+      groupedSkills[group]!.push(skill);
     } else {
       ungroupedSkills.push(skill);
     }

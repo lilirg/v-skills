@@ -274,16 +274,16 @@ description: A test skill
 
     it('should include list examples in help', () => {
       const result = runCli(['--help']);
-      expect(result.stdout).toContain('v-skills list');
-      expect(result.stdout).toContain('v-skills ls -g');
-      expect(result.stdout).toContain('v-skills ls -a vjsp');
+      expect(result.stdout).toContain('vjsp-skills list');
+      expect(result.stdout).toContain('vjsp-skills ls -g');
+      expect(result.stdout).toContain('vjsp-skills ls -a vjsp');
     });
   });
 
   describe('banner', () => {
     it('should include list command in banner', () => {
       const result = runCli([]);
-      expect(result.stdout).toContain('npx v-skills list');
+      expect(result.stdout).toContain('npx vjsp-skills list');
       expect(result.stdout).toContain('List installed skills');
     });
   });

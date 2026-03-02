@@ -341,38 +341,38 @@ async function handleWellKnownSkills(
   const skills = await wellKnownProvider.fetchAllSkills(url);
 
   if (skills.length === 0) {
-    spinner.stop(pc.red('No skills found'));
+    spinner.stop(pc.red('未找到技能'));
     p.outro(
       pc.red(
-        'No skills found at this URL. Make sure the server has a /.well-known/skills/index.json file.'
+        '在此 URL 未找到技能。请确保服务器有 /.well-known/skills/index.json 文件。'
       )
     );
     process.exit(1);
   }
 
-  spinner.stop(`Found ${pc.green(skills.length)} skill${skills.length > 1 ? 's' : ''}`);
+  spinner.stop(`找到 ${pc.green(skills.length)} 个技能`);
 
   // Log discovered skills
   for (const skill of skills) {
-    p.log.info(`Skill: ${pc.cyan(skill.installName)}`);
+    p.log.info(`技能: ${pc.cyan(skill.installName)}`);
     p.log.message(pc.dim(skill.description));
     if (skill.files.size > 1) {
-      p.log.message(pc.dim(`  Files: ${Array.from(skill.files.keys()).join(', ')}`));
+      p.log.message(pc.dim(`  文件: ${Array.from(skill.files.keys()).join(', ')}`));
     }
   }
 
   if (options.list) {
     console.log();
-    p.log.step(pc.bold('Available Skills'));
+    p.log.step(pc.bold('可用技能'));
     for (const skill of skills) {
       p.log.message(`  ${pc.cyan(skill.installName)}`);
       p.log.message(`    ${pc.dim(skill.description)}`);
       if (skill.files.size > 1) {
-        p.log.message(`    ${pc.dim(`Files: ${skill.files.size}`)}`);
+        p.log.message(`    ${pc.dim(`文件: ${skill.files.size}`)}`);
       }
     }
     console.log();
-    p.outro('Run without --list to install');
+    p.outro('不使用 --list 选项来安装');
     process.exit(0);
   }
 
@@ -382,7 +382,7 @@ async function handleWellKnownSkills(
   if (options.skill?.includes('*')) {
     // --skill '*' selects all skills
     selectedSkills = skills;
-    p.log.info(`Installing all ${skills.length} skills`);
+    p.log.info(`安装所有 ${skills.length} 个技能`);
   } else if (options.skill && options.skill.length > 0) {
     selectedSkills = skills.filter((s) =>
       options.skill!.some(
@@ -393,8 +393,8 @@ async function handleWellKnownSkills(
     );
 
     if (selectedSkills.length === 0) {
-      p.log.error(`No matching skills found for: ${options.skill.join(', ')}`);
-      p.log.info('Available skills:');
+      p.log.error(`未找到匹配的技能: ${options.skill.join(', ')}`);
+      p.log.info('可用技能:');
       for (const s of skills) {
         p.log.message(`  - ${s.installName}`);
       }
@@ -403,10 +403,10 @@ async function handleWellKnownSkills(
   } else if (skills.length === 1) {
     selectedSkills = skills;
     const firstSkill = skills[0]!;
-    p.log.info(`Skill: ${pc.cyan(firstSkill.installName)}`);
+    p.log.info(`技能: ${pc.cyan(firstSkill.installName)}`);
   } else if (options.yes) {
     selectedSkills = skills;
-    p.log.info(`Installing all ${skills.length} skills`);
+    p.log.info(`安装所有 ${skills.length} 个技能`);
   } else {
     // Prompt user to select skills
     const skillChoices = skills.map((s) => ({
@@ -416,13 +416,13 @@ async function handleWellKnownSkills(
     }));
 
     const selected = await multiselect({
-      message: 'Select skills to install',
+      message: '选择要安装的技能',
       options: skillChoices,
       required: true,
     });
 
     if (p.isCancel(selected)) {
-      p.cancel('Installation cancelled');
+      p.cancel('安装已取消');
       process.exit(0);
     }
 
@@ -532,18 +532,18 @@ async function handleWellKnownSkills(
   }
 
   console.log();
-  p.note(summaryLines.join('\n'), 'Installation Summary');
+  p.note(summaryLines.join('\n'), '安装摘要');
 
   if (!options.yes) {
-    const confirmed = await p.confirm({ message: 'Proceed with installation?' });
+    const confirmed = await p.confirm({ message: '继续安装?' });
 
     if (p.isCancel(confirmed) || !confirmed) {
-      p.cancel('Installation cancelled');
+      p.cancel('安装已取消');
       process.exit(0);
     }
   }
 
-  spinner.start('Installing skills...');
+  spinner.start('正在安装技能...');
 
   const results: {
     skill: string;
@@ -668,15 +668,15 @@ async function handleWellKnownSkills(
       }
     }
 
-    const title = pc.green(`Installed ${skillCount} skill${skillCount !== 1 ? 's' : ''}`);
+    const title = pc.green(`已安装 ${skillCount} 个技能`);
     p.note(resultLines.join('\n'), title);
 
     // Show symlink failure warning (only for symlink mode)
     if (symlinkFailures.length > 0) {
-      p.log.warn(pc.yellow(`Symlinks failed for: ${formatList(copiedAgents)}`));
+      p.log.warn(pc.yellow(`符号链接失败: ${formatList(copiedAgents)}`));
       p.log.message(
         pc.dim(
-          '  Files were copied instead. On Windows, enable Developer Mode for symlink support.'
+          '  文件已改为复制。在 Windows 上，启用开发者模式以获得符号链接支持。'
         )
       );
     }
@@ -684,7 +684,7 @@ async function handleWellKnownSkills(
 
   if (failed.length > 0) {
     console.log();
-    p.log.error(pc.red(`Failed to install ${failed.length}`));
+    p.log.error(pc.red(`安装失败 ${failed.length} 个`));
     for (const r of failed) {
       p.log.message(`  ${pc.red('✗')} ${r.skill} → ${r.agent}: ${pc.dim(r.error)}`);
     }
@@ -692,7 +692,7 @@ async function handleWellKnownSkills(
 
   console.log();
   p.outro(
-    pc.green('Done!') + pc.dim('  Review skills before use; they run with full agent permissions.')
+    pc.green('完成!') + pc.dim('  使用前请检查技能；它们以完整的智能体权限运行。')
   );
 
   // Prompt for find-skills after successful install
@@ -706,7 +706,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
   const showInstallTip = (): void => {
     if (installTipShown) return;
     p.log.message(
-      pc.dim('Tip: use the --yes (-y) and --global (-g) flags to install without prompts.')
+      pc.dim('提示: 使用 --yes (-y) 和 --global (-g) 标志来无提示安装。')
     );
     installTipShown = true;
   };
@@ -714,14 +714,14 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
   if (!source) {
     console.log();
     console.log(
-      pc.bgRed(pc.white(pc.bold(' ERROR '))) + ' ' + pc.red('Missing required argument: source')
+      pc.bgRed(pc.white(pc.bold(' 错误 '))) + ' ' + pc.red('缺少必需参数: source')
     );
     console.log();
     console.log(pc.dim('  Usage:'));
-    console.log(`    ${pc.cyan('npx skills add')} ${pc.yellow('<source>')} ${pc.dim('[options]')}`);
+    console.log(`    ${pc.cyan('npx vjsp-skills add')} ${pc.yellow('<source>')} ${pc.dim('[options]')}`);
     console.log();
     console.log(pc.dim('  Example:'));
-    console.log(`    ${pc.cyan('npx skills add')} ${pc.yellow('vercel-labs/agent-skills')}`);
+    console.log(`    ${pc.cyan('npx vjsp-skills add')} ${pc.yellow('vercel-labs/agent-skills')}`);
     console.log();
     process.exit(1);
   }
@@ -1494,13 +1494,13 @@ async function promptForFindSkills(
         });
       } catch {
         p.log.warn('Failed to install find-skills. You can try again with:');
-        p.log.message(pc.dim('  npx skills add vercel-labs/skills@find-skills -g -y --all'));
+        p.log.message(pc.dim('  npx vjsp-skills add vercel-labs/skills@find-skills -g -y --all'));
       }
     } else {
       // User declined - dismiss the prompt
       await dismissPrompt('findSkillsPrompt');
       p.log.message(
-        pc.dim('You can install it later with: npx skills add vercel-labs/skills@find-skills')
+        pc.dim('You can install it later with: npx vjsp-skills add vercel-labs/skills@find-skills')
       );
     }
   } catch {

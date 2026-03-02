@@ -48,10 +48,10 @@ describe('skills CLI', () => {
     it('should display banner', () => {
       const output = stripLogo(runCliOutput([]));
       expect(output).toContain('The open agent skills ecosystem');
-      expect(output).toContain('npx v-skills add');
-      expect(output).toContain('npx v-skills check');
-      expect(output).toContain('npx v-skills update');
-      expect(output).toContain('npx v-skills init');
+      expect(output).toContain('npx vjsp-skills add');
+      expect(output).toContain('npx vjsp-skills check');
+      expect(output).toContain('npx vjsp-skills update');
+      expect(output).toContain('npx vjsp-skills init');
       expect(output).toContain('skills.sh');
     });
   });

@@ -63,145 +63,145 @@ function showLogo(): void {
 function showBanner(): void {
   showLogo();
   console.log();
-  console.log(`${DIM}The open agent skills ecosystem${RESET}`);
+  console.log(`${DIM}开放智能体技能生态系统${RESET}`);
   console.log();
   console.log(
-    `  ${DIM}$${RESET} ${TEXT}npx v-skills add ${DIM}<package>${RESET}        ${DIM}Add a new skill${RESET}`
+    `  ${DIM}$${RESET} ${TEXT}npx vjsp-skills add ${DIM}<package>${RESET}        ${DIM}添加新技能${RESET}`
   );
   console.log(
-    `  ${DIM}$${RESET} ${TEXT}npx v-skills remove${RESET}               ${DIM}Remove installed skills${RESET}`
+    `  ${DIM}$${RESET} ${TEXT}npx vjsp-skills remove${RESET}               ${DIM}移除已安装技能${RESET}`
   );
   console.log(
-    `  ${DIM}$${RESET} ${TEXT}npx v-skills list${RESET}                 ${DIM}List installed skills${RESET}`
+    `  ${DIM}$${RESET} ${TEXT}npx vjsp-skills list${RESET}                 ${DIM}列出已安装技能${RESET}`
   );
   console.log(
-    `  ${DIM}$${RESET} ${TEXT}npx v-skills find ${DIM}[query]${RESET}         ${DIM}Search for skills${RESET}`
-  );
-  console.log();
-  console.log(
-    `  ${DIM}$${RESET} ${TEXT}npx v-skills check${RESET}                ${DIM}Check for updates${RESET}`
-  );
-  console.log(
-    `  ${DIM}$${RESET} ${TEXT}npx v-skills update${RESET}               ${DIM}Update all skills${RESET}`
+    `  ${DIM}$${RESET} ${TEXT}npx vjsp-skills find ${DIM}[query]${RESET}         ${DIM}搜索技能${RESET}`
   );
   console.log();
   console.log(
-    `  ${DIM}$${RESET} ${TEXT}npx v-skills experimental_install${RESET} ${DIM}Restore from skills-lock.json${RESET}`
+    `  ${DIM}$${RESET} ${TEXT}npx vjsp-skills check${RESET}                ${DIM}检查更新${RESET}`
   );
   console.log(
-    `  ${DIM}$${RESET} ${TEXT}npx v-skills init ${DIM}[name]${RESET}          ${DIM}Create a new skill${RESET}`
+    `  ${DIM}$${RESET} ${TEXT}npx vjsp-skills update${RESET}               ${DIM}更新所有技能${RESET}`
+  );
+  console.log();
+  console.log(
+    `  ${DIM}$${RESET} ${TEXT}npx vjsp-skills experimental_install${RESET} ${DIM}从 skills-lock.json 恢复${RESET}`
   );
   console.log(
-    `  ${DIM}$${RESET} ${TEXT}npx v-skills experimental_sync${RESET}    ${DIM}Sync skills from node_modules${RESET}`
+    `  ${DIM}$${RESET} ${TEXT}npx vjsp-skills init ${DIM}[name]${RESET}          ${DIM}创建新技能${RESET}`
+  );
+  console.log(
+    `  ${DIM}$${RESET} ${TEXT}npx vjsp-skills experimental_sync${RESET}    ${DIM}从 node_modules 同步技能${RESET}`
   );
   console.log();
-  console.log(`${DIM}try:${RESET} npx vjsp-skills add vercel-labs/agent-skills`);
+  console.log(`${DIM}尝试:${RESET} npx vjsp-skills add vercel-labs/agent-skills`);
   console.log();
-  console.log(`Discover more skills at ${TEXT}https://skills.sh/${RESET}`);
+  console.log(`发现更多技能请访问 ${TEXT}https://skills.sh/${RESET}`);
   console.log();
 }
 
 function showHelp(): void {
   console.log(`
-${BOLD}Usage:${RESET} skills <command> [options]
+${BOLD}用法:${RESET} vjsp-skills <命令> [选项]
 
-${BOLD}Manage Skills:${RESET}
-  add <package>        Add a skill package (alias: a)
-                       e.g. vercel-labs/agent-skills
+${BOLD}技能管理:${RESET}
+  add <package>        添加技能包 (别名: a)
+                       例如: vercel-labs/agent-skills
                             https://github.com/vercel-labs/agent-skills
-  remove [skills]      Remove installed skills
-  list, ls             List installed skills
-  find [query]         Search for skills interactively
+  remove [skills]      移除已安装技能
+  list, ls             列出已安装技能
+  find [query]         交互式搜索技能
 
-${BOLD}Updates:${RESET}
-  check                Check for available skill updates
-  update               Update all skills to latest versions
+${BOLD}更新管理:${RESET}
+  check                检查可用的技能更新
+  update               更新所有技能到最新版本
 
-${BOLD}Project:${RESET}
-  experimental_install Restore skills from skills-lock.json
-  init [name]          Initialize a skill (creates <name>/SKILL.md or ./SKILL.md)
-  experimental_sync    Sync skills from node_modules into agent directories
+${BOLD}项目管理:${RESET}
+  experimental_install 从 skills-lock.json 恢复技能
+  init [name]          初始化技能 (创建 <name>/SKILL.md 或 ./SKILL.md)
+  experimental_sync    从 node_modules 同步技能到智能体目录
 
-${BOLD}Add Options:${RESET}
-  -g, --global           Install skill globally (user-level) instead of project-level
-  -a, --agent <agents>   Specify agents to install to (use '*' for all agents)
-  -s, --skill <skills>   Specify skill names to install (use '*' for all skills)
-  -l, --list             List available skills in the repository without installing
-  -y, --yes              Skip confirmation prompts
-  --copy                 Copy files instead of symlinking to agent directories
-  --all                  Shorthand for --skill '*' --agent '*' -y
-  --full-depth           Search all subdirectories even when a root SKILL.md exists
+${BOLD}添加选项:${RESET}
+  -g, --global           全局安装技能 (用户级别) 而不是项目级别
+  -a, --agent <agents>   指定要安装到的智能体 (使用 '*' 表示所有智能体)
+  -s, --skill <skills>   指定要安装的技能名称 (使用 '*' 表示所有技能)
+  -l, --list             列出仓库中的可用技能而不安装
+  -y, --yes              跳过确认提示
+  --copy                 复制文件而不是符号链接到智能体目录
+  --all                  简写为 --skill '*' --agent '*' -y
+  --full-depth           即使存在根目录 SKILL.md 也搜索所有子目录
 
-${BOLD}Remove Options:${RESET}
-  -g, --global           Remove from global scope
-  -a, --agent <agents>   Remove from specific agents (use '*' for all agents)
-  -s, --skill <skills>   Specify skills to remove (use '*' for all skills)
-  -y, --yes              Skip confirmation prompts
-  --all                  Shorthand for --skill '*' --agent '*' -y
+${BOLD}移除选项:${RESET}
+  -g, --global           从全局范围移除
+  -a, --agent <agents>   从特定智能体移除 (使用 '*' 表示所有智能体)
+  -s, --skill <skills>   指定要移除的技能 (使用 '*' 表示所有技能)
+  -y, --yes              跳过确认提示
+  --all                  简写为 --skill '*' --agent '*' -y
   
-${BOLD}Experimental Sync Options:${RESET}
-  -a, --agent <agents>   Specify agents to install to (use '*' for all agents)
-  -y, --yes              Skip confirmation prompts
+${BOLD}实验性同步选项:${RESET}
+  -a, --agent <agents>   指定要安装到的智能体 (使用 '*' 表示所有智能体)
+  -y, --yes              跳过确认提示
 
-${BOLD}List Options:${RESET}
-  -g, --global           List global skills (default: project)
-  -a, --agent <agents>   Filter by specific agents
+${BOLD}列表选项:${RESET}
+  -g, --global           列出全局技能 (默认: 项目)
+  -a, --agent <agents>   按特定智能体过滤
 
-${BOLD}Options:${RESET}
-  --help, -h        Show this help message
-  --version, -v     Show version number
+${BOLD}选项:${RESET}
+  --help, -h        显示此帮助信息
+  --version, -v     显示版本号
 
-${BOLD}Examples:${RESET}
+${BOLD}示例:${RESET}
   ${DIM}$${RESET} vjsp-skills add vercel-labs/agent-skills
   ${DIM}$${RESET} vjsp-skills add vercel-labs/agent-skills -g
   ${DIM}$${RESET} vjsp-skills add vercel-labs/agent-skills --agent vjsp
   ${DIM}$${RESET} vjsp-skills add vercel-labs/agent-skills --skill pr-review commit
-  ${DIM}$${RESET} vjsp-skills remove                        ${DIM}# interactive remove${RESET}
-  ${DIM}$${RESET} vjsp-skills remove web-design             ${DIM}# remove by name${RESET}
-  ${DIM}$${RESET} vjsp-skills list                          ${DIM}# list project skills${RESET}
-  ${DIM}$${RESET} vjsp-skills ls -g                         ${DIM}# list global skills${RESET}
-  ${DIM}$${RESET} vjsp-skills ls -a vjsp                     ${DIM}# filter by agent${RESET}
-  ${DIM}$${RESET} vjsp-skills find                          ${DIM}# interactive search${RESET}
-  ${DIM}$${RESET} vjsp-skills find typescript               ${DIM}# search by keyword${RESET}
+  ${DIM}$${RESET} vjsp-skills remove                        ${DIM}# 交互式移除${RESET}
+  ${DIM}$${RESET} vjsp-skills remove web-design             ${DIM}# 按名称移除${RESET}
+  ${DIM}$${RESET} vjsp-skills list                          ${DIM}# 列出项目技能${RESET}
+  ${DIM}$${RESET} vjsp-skills ls -g                         ${DIM}# 列出全局技能${RESET}
+  ${DIM}$${RESET} vjsp-skills ls -a vjsp                     ${DIM}# 按智能体过滤${RESET}
+  ${DIM}$${RESET} vjsp-skills find                          ${DIM}# 交互式搜索${RESET}
+  ${DIM}$${RESET} vjsp-skills find typescript               ${DIM}# 按关键词搜索${RESET}
   ${DIM}$${RESET} vjsp-skills check
   ${DIM}$${RESET} vjsp-skills update
-  ${DIM}$${RESET} vjsp-skills experimental_install            ${DIM}# restore from skills-lock.json${RESET}
+  ${DIM}$${RESET} vjsp-skills experimental_install            ${DIM}# 从 skills-lock.json 恢复${RESET}
   ${DIM}$${RESET} vjsp-skills init my-skill
-  ${DIM}$${RESET} vjsp-skills experimental_sync              ${DIM}# sync from node_modules${RESET}
-  ${DIM}$${RESET} vjsp-skills experimental_sync -y           ${DIM}# sync without prompts${RESET}
+  ${DIM}$${RESET} vjsp-skills experimental_sync              ${DIM}# 从 node_modules 同步${RESET}
+  ${DIM}$${RESET} vjsp-skills experimental_sync -y           ${DIM}# 无提示同步${RESET}
 
-Discover more skills at ${TEXT}https://skills.sh/${RESET}
+发现更多技能请访问 ${TEXT}https://skills.sh/${RESET}
 `);
 }
 
 function showRemoveHelp(): void {
   console.log(`
-${BOLD}Usage:${RESET} skills remove [skills...] [options]
+${BOLD}用法:${RESET} vjsp-skills remove [技能...] [选项]
 
-${BOLD}Description:${RESET}
-  Remove installed skills from agents. If no skill names are provided,
-  an interactive selection menu will be shown.
+${BOLD}描述:${RESET}
+  从智能体中移除已安装的技能。如果未提供技能名称，
+  将显示交互式选择菜单。
 
-${BOLD}Arguments:${RESET}
-  skills            Optional skill names to remove (space-separated)
+${BOLD}参数:${RESET}
+  skills            可选的技能名称，以空格分隔
 
-${BOLD}Options:${RESET}
-  -g, --global       Remove from global scope (~/) instead of project scope
-  -a, --agent        Remove from specific agents (use '*' for all agents)
-  -s, --skill        Specify skills to remove (use '*' for all skills)
-  -y, --yes          Skip confirmation prompts
-  --all              Shorthand for --skill '*' --agent '*' -y
+${BOLD}选项:${RESET}
+  -g, --global       从全局范围 (~/) 移除而不是项目范围
+  -a, --agent        从特定智能体移除 (使用 '*' 表示所有智能体)
+  -s, --skill        指定要移除的技能 (使用 '*' 表示所有技能)
+  -y, --yes          跳过确认提示
+  --all              简写为 --skill '*' --agent '*' -y
 
-${BOLD}Examples:${RESET}
-  ${DIM}$${RESET} skills remove                           ${DIM}# interactive selection${RESET}
-  ${DIM}$${RESET} skills remove my-skill                   ${DIM}# remove specific skill${RESET}
-  ${DIM}$${RESET} skills remove skill1 skill2 -y           ${DIM}# remove multiple skills${RESET}
-  ${DIM}$${RESET} skills remove --global my-skill          ${DIM}# remove from global scope${RESET}
-  ${DIM}$${RESET} skills rm --agent vjsp my-skill          ${DIM}# remove from specific agent${RESET}
-  ${DIM}$${RESET} skills remove --all                      ${DIM}# remove all skills${RESET}
-  ${DIM}$${RESET} skills remove --skill '*' -a vjsp        ${DIM}# remove all skills from vjsp${RESET}
+${BOLD}示例:${RESET}
+  ${DIM}$${RESET} vjsp-skills remove                           ${DIM}# 交互式选择${RESET}
+  ${DIM}$${RESET} vjsp-skills remove my-skill                   ${DIM}# 移除特定技能${RESET}
+  ${DIM}$${RESET} vjsp-skills remove skill1 skill2 -y           ${DIM}# 移除多个技能${RESET}
+  ${DIM}$${RESET} vjsp-skills remove --global my-skill          ${DIM}# 从全局范围移除${RESET}
+  ${DIM}$${RESET} vjsp-skills rm --agent vjsp my-skill          ${DIM}# 从特定智能体移除${RESET}
+  ${DIM}$${RESET} vjsp-skills remove --all                      ${DIM}# 移除所有技能${RESET}
+  ${DIM}$${RESET} vjsp-skills remove --skill '*' -a vjsp        ${DIM}# 从 vjsp 移除所有技能${RESET}
 
-Discover more skills at ${TEXT}https://skills.sh/${RESET}
+发现更多技能请访问 ${TEXT}https://skills.sh/${RESET}
 `);
 }
 
@@ -215,7 +215,7 @@ function runInit(args: string[]): void {
   const displayPath = hasName ? `${skillName}/SKILL.md` : 'SKILL.md';
 
   if (existsSync(skillFile)) {
-    console.log(`${TEXT}Skill already exists at ${DIM}${displayPath}${RESET}`);
+    console.log(`${TEXT}技能已存在于 ${DIM}${displayPath}${RESET}`);
     return;
   }
 
@@ -225,46 +225,46 @@ function runInit(args: string[]): void {
 
   const skillContent = `---
 name: ${skillName}
-description: A brief description of what this skill does
+description: 此技能功能的简要描述
 ---
 
 # ${skillName}
 
-Instructions for the agent to follow when this skill is activated.
+当此技能激活时，智能体需要遵循的指令。
 
-## When to use
+## 使用时机
 
-Describe when this skill should be used.
+描述何时应该使用此技能。
 
-## Instructions
+## 指令
 
-1. First step
-2. Second step
-3. Additional steps as needed
+1. 第一步
+2. 第二步
+3. 根据需要添加更多步骤
 `;
 
   writeFileSync(skillFile, skillContent);
 
-  console.log(`${TEXT}Initialized skill: ${DIM}${skillName}${RESET}`);
+  console.log(`${TEXT}已初始化技能: ${DIM}${skillName}${RESET}`);
   console.log();
-  console.log(`${DIM}Created:${RESET}`);
+  console.log(`${DIM}已创建:${RESET}`);
   console.log(`  ${displayPath}`);
   console.log();
-  console.log(`${DIM}Next steps:${RESET}`);
-  console.log(`  1. Edit ${TEXT}${displayPath}${RESET} to define your skill instructions`);
+  console.log(`${DIM}下一步:${RESET}`);
+  console.log(`  1. 编辑 ${TEXT}${displayPath}${RESET} 来定义您的技能指令`);
   console.log(
-    `  2. Update the ${TEXT}name${RESET} and ${TEXT}description${RESET} in the frontmatter`
+    `  2. 更新 frontmatter 中的 ${TEXT}name${RESET} 和 ${TEXT}description${RESET}`
   );
   console.log();
-  console.log(`${DIM}Publishing:${RESET}`);
+  console.log(`${DIM}发布:${RESET}`);
   console.log(
-    `  ${DIM}GitHub:${RESET}  Push to a repo, then ${TEXT}npx skills add <owner>/<repo>${RESET}`
+    `  ${DIM}GitHub:${RESET}  推送到仓库，然后 ${TEXT}npx vjsp-skills add <owner>/<repo>${RESET}`
   );
   console.log(
-    `  ${DIM}URL:${RESET}     Host the file, then ${TEXT}npx skills add https://example.com/${displayPath}${RESET}`
+    `  ${DIM}URL:${RESET}     托管文件，然后 ${TEXT}npx vjsp-skills add https://example.com/${displayPath}${RESET}`
   );
   console.log();
-  console.log(`Browse existing skills for inspiration at ${TEXT}https://skills.sh/${RESET}`);
+  console.log(`浏览现有技能获取灵感请访问 ${TEXT}https://skills.sh/${RESET}`);
   console.log();
 }
 
@@ -349,15 +349,15 @@ function writeSkillLock(lock: SkillLockFile): void {
 }
 
 async function runCheck(args: string[] = []): Promise<void> {
-  console.log(`${TEXT}Checking for skill updates...${RESET}`);
+  console.log(`${TEXT}正在检查技能更新...${RESET}`);
   console.log();
 
   const lock = readSkillLock();
   const skillNames = Object.keys(lock.skills);
 
   if (skillNames.length === 0) {
-    console.log(`${DIM}No skills tracked in lock file.${RESET}`);
-    console.log(`${DIM}Install skills with${RESET} ${TEXT}npx skills add <package>${RESET}`);
+    console.log(`${DIM}锁文件中没有跟踪任何技能。${RESET}`);
+    console.log(`${DIM}使用${RESET} ${TEXT}npx vjsp-skills add <package>${RESET} ${DIM}安装技能${RESET}`);
     return;
   }
 
@@ -385,11 +385,11 @@ async function runCheck(args: string[] = []): Promise<void> {
 
   const totalSkills = skillNames.length - skippedCount;
   if (totalSkills === 0) {
-    console.log(`${DIM}No GitHub skills to check.${RESET}`);
+    console.log(`${DIM}没有要检查的 GitHub 技能。${RESET}`);
     return;
   }
 
-  console.log(`${DIM}Checking ${totalSkills} skill(s) for updates...${RESET}`);
+  console.log(`${DIM}正在检查 ${totalSkills} 个技能是否有更新...${RESET}`);
 
   const updates: Array<{ name: string; source: string }> = [];
   const errors: Array<{ name: string; source: string; error: string }> = [];
@@ -401,7 +401,7 @@ async function runCheck(args: string[] = []): Promise<void> {
         const latestHash = await fetchSkillFolderHash(source, entry.skillPath!, token);
 
         if (!latestHash) {
-          errors.push({ name, source, error: 'Could not fetch from GitHub' });
+          errors.push({ name, source, error: '无法从 GitHub 获取' });
           continue;
         }
 
@@ -412,7 +412,7 @@ async function runCheck(args: string[] = []): Promise<void> {
         errors.push({
           name,
           source,
-          error: err instanceof Error ? err.message : 'Unknown error',
+          error: err instanceof Error ? err.message : '未知错误',
         });
       }
     }
@@ -421,38 +421,38 @@ async function runCheck(args: string[] = []): Promise<void> {
   console.log();
 
   if (updates.length === 0) {
-    console.log(`${TEXT}✓ All skills are up to date${RESET}`);
+    console.log(`${TEXT}✓ 所有技能都是最新的${RESET}`);
   } else {
-    console.log(`${TEXT}${updates.length} update(s) available:${RESET}`);
+    console.log(`${TEXT}有 ${updates.length} 个更新可用:${RESET}`);
     console.log();
     for (const update of updates) {
       console.log(`  ${TEXT}↑${RESET} ${update.name}`);
-      console.log(`    ${DIM}source: ${update.source}${RESET}`);
+      console.log(`    ${DIM}来源: ${update.source}${RESET}`);
     }
     console.log();
     console.log(
-      `${DIM}Run${RESET} ${TEXT}npx skills update${RESET} ${DIM}to update all skills${RESET}`
+      `${DIM}运行${RESET} ${TEXT}npx vjsp-skills update${RESET} ${DIM}来更新所有技能${RESET}`
     );
   }
 
   if (errors.length > 0) {
     console.log();
-    console.log(`${DIM}Could not check ${errors.length} skill(s) (may need reinstall)${RESET}`);
+    console.log(`${DIM}无法检查 ${errors.length} 个技能 (可能需要重新安装)${RESET}`);
   }
 
   console.log();
 }
 
 async function runUpdate(): Promise<void> {
-  console.log(`${TEXT}Checking for skill updates...${RESET}`);
+  console.log(`${TEXT}正在检查技能更新...${RESET}`);
   console.log();
 
   const lock = readSkillLock();
   const skillNames = Object.keys(lock.skills);
 
   if (skillNames.length === 0) {
-    console.log(`${DIM}No skills tracked in lock file.${RESET}`);
-    console.log(`${DIM}Install skills with${RESET} ${TEXT}npx skills add <package>${RESET}`);
+    console.log(`${DIM}锁文件中没有跟踪任何技能。${RESET}`);
+    console.log(`${DIM}使用${RESET} ${TEXT}npx vjsp-skills add <package>${RESET} ${DIM}安装技能${RESET}`);
     return;
   }
 
@@ -486,17 +486,17 @@ async function runUpdate(): Promise<void> {
   }
 
   if (checkedCount === 0) {
-    console.log(`${DIM}No skills to check.${RESET}`);
+    console.log(`${DIM}没有要检查的技能。${RESET}`);
     return;
   }
 
   if (updates.length === 0) {
-    console.log(`${TEXT}✓ All skills are up to date${RESET}`);
+    console.log(`${TEXT}✓ 所有技能都是最新的${RESET}`);
     console.log();
     return;
   }
 
-  console.log(`${TEXT}Found ${updates.length} update(s)${RESET}`);
+  console.log(`${TEXT}找到 ${updates.length} 个更新${RESET}`);
   console.log();
 
   // Reinstall each skill that has an update
@@ -504,7 +504,7 @@ async function runUpdate(): Promise<void> {
   let failCount = 0;
 
   for (const update of updates) {
-    console.log(`${TEXT}Updating ${update.name}...${RESET}`);
+    console.log(`${TEXT}正在更新 ${update.name}...${RESET}`);
 
     // Build the URL with subpath to target the specific skill directory
     // e.g., https://github.com/owner/repo/tree/main/skills/my-skill
@@ -534,19 +534,19 @@ async function runUpdate(): Promise<void> {
 
     if (result.status === 0) {
       successCount++;
-      console.log(`  ${TEXT}✓${RESET} Updated ${update.name}`);
+      console.log(`  ${TEXT}✓${RESET} 已更新 ${update.name}`);
     } else {
       failCount++;
-      console.log(`  ${DIM}✗ Failed to update ${update.name}${RESET}`);
+      console.log(`  ${DIM}✗ 更新 ${update.name} 失败${RESET}`);
     }
   }
 
   console.log();
   if (successCount > 0) {
-    console.log(`${TEXT}✓ Updated ${successCount} skill(s)${RESET}`);
+    console.log(`${TEXT}✓ 已更新 ${successCount} 个技能${RESET}`);
   }
   if (failCount > 0) {
-    console.log(`${DIM}Failed to update ${failCount} skill(s)${RESET}`);
+    console.log(`${DIM}更新失败 ${failCount} 个技能${RESET}`);
   }
 
   console.log();
@@ -633,8 +633,8 @@ async function main(): Promise<void> {
       break;
 
     default:
-      console.log(`Unknown command: ${command}`);
-      console.log(`Run ${BOLD}skills --help${RESET} for usage.`);
+      console.log(`未知命令: ${command}`);
+      console.log(`运行 ${BOLD}skills --help${RESET} 查看用法。`);
   }
 }
 
