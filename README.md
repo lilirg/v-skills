@@ -1,4 +1,4 @@
-# vjsp-agent-skills
+# vjsp-skills
 
 开放代理技能生态系统的 CLI 工具。
 
@@ -9,29 +9,29 @@
 ## 安装技能
 
 ```bash
-npx v-skills add vercel-labs/agent-skills
+npx vjsp-skills add vercel-labs/agent-skills
 ```
 
 ### 源格式
 
 ```bash
 # GitHub 简写 (owner/repo)
-npx v-skills add vercel-labs/agent-skills
+npx vjsp-skills add vercel-labs/agent-skills
 
 # 完整 GitHub URL
-npx v-skills add https://github.com/vercel-labs/agent-skills
+npx vjsp-skills add https://github.com/vercel-labs/agent-skills
 
 # 仓库中技能的直接路径
-npx v-skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
+npx vjsp-skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
 
 # GitLab URL
-npx v-skills add https://gitlab.com/org/repo
+npx vjsp-skills add https://gitlab.com/org/repo
 
 # 任意 git URL
-npx v-skills add git@github.com:vercel-labs/agent-skills.git
+npx vjsp-skills add git@github.com:vercel-labs/agent-skills.git
 
 # 本地路径
-npx v-skills add ./my-local-skills
+npx vjsp-skills add ./my-local-skills
 ```
 
 ### 选项
@@ -49,28 +49,28 @@ npx v-skills add ./my-local-skills
 
 ```bash
 # 列出仓库中的技能
-npx v-skills add vercel-labs/agent-skills --list
+npx vjsp-skills add vercel-labs/agent-skills --list
 
 # 安装特定技能
-npx v-skills add vercel-labs/agent-skills --skill frontend-design --skill skill-creator
+npx vjsp-skills add vercel-labs/agent-skills --skill frontend-design --skill skill-creator
 
 # 安装名称包含空格的技能（必须加引号）
-npx v-skills add owner/repo --skill "Convex Best Practices"
+npx vjsp-skills add owner/repo --skill "Convex Best Practices"
 
 # 安装到特定代理
-npx v-skills add vercel-labs/agent-skills -a vjsp
+npx vjsp-skills add vercel-labs/agent-skills -a vjsp
 
 # 非交互式安装（CI/CD 友好）
-npx v-skills add vercel-labs/agent-skills --skill frontend-design -g -a vjsp -y
+npx vjsp-skills add vercel-labs/agent-skills --skill frontend-design -g -a vjsp -y
 
 # 将仓库中的所有技能安装到所有代理
-npx v-skills add vercel-labs/agent-skills --all
+npx vjsp-skills add vercel-labs/agent-skills --all
 
 # 将所有技能安装到特定代理
-npx v-skills add vercel-labs/agent-skills --skill '*' -a vjsp
+npx vjsp-skills add vercel-labs/agent-skills --skill '*' -a vjsp
 
 # 将特定技能安装到所有代理
-npx v-skills add vercel-labs/agent-skills --agent '*' --skill frontend-design
+npx vjsp-skills add vercel-labs/agent-skills --agent '*' --skill frontend-design
 ```
 
 ### 安装范围
@@ -93,91 +93,93 @@ npx v-skills add vercel-labs/agent-skills --agent '*' --skill frontend-design
 
 | 命令                           | 描述                           |
 | ------------------------------ | ------------------------------ |
-| `npx v-skills list`            | 列出已安装技能（别名：`ls`）   |
-| `npx v-skills find [query]`    | 交互式或按关键字搜索技能       |
-| `npx v-skills remove [skills]` | 从代理中移除已安装技能         |
-| `npx v-skills check`           | 检查可用的技能更新             |
-| `npx v-skills update`          | 将所有已安装技能更新到最新版本 |
-| `npx v-skills init [name]`     | 创建新的 SKILL.md 模板         |
+| `npx vjsp-skills list`            | 列出已安装技能（别名：`ls`）   |
+| `npx vjsp-skills find [query]`    | 交互式或按关键字搜索技能       |
+| `npx vjsp-skills remove [skills]` | 从代理中移除已安装技能         |
+| `npx vjsp-skills check`           | 检查可用的技能更新             |
+| `npx vjsp-skills update`          | 将所有已安装技能更新到最新版本 |
+| `npx vjsp-skills init [name]`     | 创建新的 SKILL.md 模板         |
 
-### `v-skills list`
+### `vjsp-skills list`
 
 列出所有已安装技能。类似于 `npm ls`。
 
 ```bash
 # 列出所有已安装技能（项目和全局）
-npx v-skills list
+npx vjsp-skills list
 
 # 仅列出全局技能
-npx v-skills ls -g
+npx vjsp-skills ls -g
 
 # 按特定代理筛选
-npx v-skills ls -a vjsp
+npx vjsp-skills ls -a vjsp
 ```
 
-### `v-skills find`
+### `vjsp-skills find`
 
 交互式或按关键字搜索技能。
 
 ```bash
 # 交互式搜索（fzf 风格）
-npx v-skills find
+npx vjsp-skills find
 
 # 按关键字搜索
-npx v-skills find typescript
+npx vjsp-skills find typescript
 ```
 
-### `v-skills check` / `v-skills update`
+### `vjsp-skills check` / `vjsp-skills update`
+
+检查技能更新并将所有已安装技能更新到最新版本。
 
 ```bash
-# 检查是否有已安装技能有更新
-npx v-skills check
+# 检查更新
+npx vjsp-skills check
 
-# 将所有技能更新到最新版本
-npx v-skills update
+# 更新所有技能
+npx vjsp-skills update
 ```
 
-### `v-skills init`
+### `vjsp-skills init`
 
 ```bash
 # 在当前目录创建 SKILL.md
-npx v-skills init
+npx vjsp-skills init
 
 # 在子目录中创建新技能
-npx v-skills init my-skill
+npx vjsp-skills init my-skill
 ```
 
-### `v-skills remove`
+### `vjsp-skills remove`
 
 从代理中移除已安装技能。
 
 ```bash
 # 交互式移除（从已安装技能中选择）
-npx v-skills remove
+npx vjsp-skills remove
 
 # 按名称移除特定技能
-npx v-skills remove web-design-guidelines
+npx vjsp-skills remove web-design-guidelines
 
 # 移除多个技能
-npx v-skills remove frontend-design web-design-guidelines
+npx vjsp-skills remove frontend-design web-design-guidelines
 
 # 从全局范围移除
-npx v-skills remove --global web-design-guidelines
+npx vjsp-skills remove --global web-design-guidelines
 
 # 仅从特定代理移除
-npx v-skills remove --agent vjsp my-skill
+npx vjsp-skills remove --agent vjsp my-skill
 
 # 无确认移除所有已安装技能
-npx v-skills remove --all
+npx vjsp-skills remove --all
 
 # 从特定代理移除所有技能
-npx v-skills remove --skill '*' -a vjsp
+npx vjsp-skills remove --skill '*' -a vjsp
 
 # 从所有代理移除特定技能
-npx v-skills remove my-skill --agent '*'
+npx vjsp-skills remove my-skill --agent '*'
 
 # 使用 'rm' 别名
-npx v-skills rm my-skill
+npx vjsp-skills rm my-skill
 ```
 
 | 选项           | 描述                                    |

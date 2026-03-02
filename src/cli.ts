@@ -95,7 +95,7 @@ function showBanner(): void {
     `  ${DIM}$${RESET} ${TEXT}npx v-skills experimental_sync${RESET}    ${DIM}Sync skills from node_modules${RESET}`
   );
   console.log();
-  console.log(`${DIM}try:${RESET} npx v-skills add vercel-labs/agent-skills`);
+  console.log(`${DIM}try:${RESET} npx vjsp-skills add vercel-labs/agent-skills`);
   console.log();
   console.log(`Discover more skills at ${TEXT}https://skills.sh/${RESET}`);
   console.log();
@@ -152,23 +152,23 @@ ${BOLD}Options:${RESET}
   --version, -v     Show version number
 
 ${BOLD}Examples:${RESET}
-  ${DIM}$${RESET} v-skills add vercel-labs/agent-skills
-  ${DIM}$${RESET} v-skills add vercel-labs/agent-skills -g
-  ${DIM}$${RESET} v-skills add vercel-labs/agent-skills --agent vjsp
-  ${DIM}$${RESET} v-skills add vercel-labs/agent-skills --skill pr-review commit
-  ${DIM}$${RESET} v-skills remove                        ${DIM}# interactive remove${RESET}
-  ${DIM}$${RESET} v-skills remove web-design             ${DIM}# remove by name${RESET}
-  ${DIM}$${RESET} v-skills list                          ${DIM}# list project skills${RESET}
-  ${DIM}$${RESET} v-skills ls -g                         ${DIM}# list global skills${RESET}
-  ${DIM}$${RESET} v-skills ls -a vjsp                     ${DIM}# filter by agent${RESET}
-  ${DIM}$${RESET} v-skills find                          ${DIM}# interactive search${RESET}
-  ${DIM}$${RESET} v-skills find typescript               ${DIM}# search by keyword${RESET}
-   ${DIM}$${RESET} v-skills check
-   ${DIM}$${RESET} v-skills update
-   ${DIM}$${RESET} v-skills experimental_install            ${DIM}# restore from skills-lock.json${RESET}
-  ${DIM}$${RESET} v-skills init my-skill
-   ${DIM}$${RESET} v-skills experimental_sync              ${DIM}# sync from node_modules${RESET}
-  ${DIM}$${RESET} v-skills experimental_sync -y           ${DIM}# sync without prompts${RESET}
+  ${DIM}$${RESET} vjsp-skills add vercel-labs/agent-skills
+  ${DIM}$${RESET} vjsp-skills add vercel-labs/agent-skills -g
+  ${DIM}$${RESET} vjsp-skills add vercel-labs/agent-skills --agent vjsp
+  ${DIM}$${RESET} vjsp-skills add vercel-labs/agent-skills --skill pr-review commit
+  ${DIM}$${RESET} vjsp-skills remove                        ${DIM}# interactive remove${RESET}
+  ${DIM}$${RESET} vjsp-skills remove web-design             ${DIM}# remove by name${RESET}
+  ${DIM}$${RESET} vjsp-skills list                          ${DIM}# list project skills${RESET}
+  ${DIM}$${RESET} vjsp-skills ls -g                         ${DIM}# list global skills${RESET}
+  ${DIM}$${RESET} vjsp-skills ls -a vjsp                     ${DIM}# filter by agent${RESET}
+  ${DIM}$${RESET} vjsp-skills find                          ${DIM}# interactive search${RESET}
+  ${DIM}$${RESET} vjsp-skills find typescript               ${DIM}# search by keyword${RESET}
+  ${DIM}$${RESET} vjsp-skills check
+  ${DIM}$${RESET} vjsp-skills update
+  ${DIM}$${RESET} vjsp-skills experimental_install            ${DIM}# restore from skills-lock.json${RESET}
+  ${DIM}$${RESET} vjsp-skills init my-skill
+  ${DIM}$${RESET} vjsp-skills experimental_sync              ${DIM}# sync from node_modules${RESET}
+  ${DIM}$${RESET} vjsp-skills experimental_sync -y           ${DIM}# sync without prompts${RESET}
 
 Discover more skills at ${TEXT}https://skills.sh/${RESET}
 `);

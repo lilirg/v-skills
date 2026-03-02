@@ -8,22 +8,22 @@ This file provides guidance to AI coding agents working on the `skills` CLI code
 
 ## Commands
 
-| Command                       | Description                                         |
-| ----------------------------- | --------------------------------------------------- |
-| `v-skills`                      | Show banner with available commands                 |
-| `v-skills add <pkg>`            | Install skills from git repos, URLs, or local paths |
-| `v-skills experimental_install` | Restore skills from skills-lock.json                |
-| `v-skills experimental_sync`    | Sync skills from node_modules into agent dirs       |
-| `v-skills list`                 | List installed skills (alias: `ls`)                 |
-| `v-skills check`                | Check for available skill updates                   |
-| `v-skills update`               | Update all skills to latest versions                |
-| `v-skills init [name]`          | Create a new SKILL.md template                      |
+| Command                            | Description                                         |
+| ---------------------------------- | --------------------------------------------------- |
+| `vjsp-skills`                      | Show banner with available commands                 |
+| `vjsp-skills add <pkg>`            | Install skills from git repos, URLs, or local paths |
+| `vjsp-skills experimental_install` | Restore skills from skills-lock.json                |
+| `vjsp-skills experimental_sync`    | Sync skills from node_modules into agent dirs       |
+| `vjsp-skills list`                 | List installed skills (alias: `ls`)                 |
+| `vjsp-skills check`                | Check for available skill updates                   |
+| `vjsp-skills update`               | Update all skills to latest versions                |
+| `vjsp-skills init [name]`          | Create a new SKILL.md template                      |
 
-Aliases: `v-skills a` works for `add`. `v-skills i`, `v-skills install` (no args) restore from `skills-lock.json`. `v-skills ls` works for `list`. `v-skills experimental_install` restores from `skills-lock.json`. `v-skills experimental_sync` crawls `node_modules` for skills.
+Aliases: `vjsp-skills a` works for `add`. `vjsp-skills i`, `vjsp-skills install` (no args) restore from `skills-lock.json`. `vjsp-skills ls` works for `list`. `vjsp-skills experimental_install` restores from `skills-lock.json`. `vjsp-skills experimental_sync` crawls `node_modules` for skills.
 
 ## Architecture
 
-```
+```tree
 src/
 ├── cli.ts           # Main entry point, command routing, init/check/update
 ├── cli.test.ts      # CLI tests
@@ -64,23 +64,25 @@ tests/
 
 ## Update Checking System
 
-### How `v-skills check` and `v-skills update` Work
+### How `vjsp-skills check` and `vjsp-skills update` Work
 
 1. Read `~/.agents/.skill-lock.json` for installed skills
 2. For each skill, get `skillFolderHash` from lock file
 3. POST to `https://add-skill.vercel.sh/check-updates` with:
+
    ```json
    {
      "skills": [{ "name": "...", "source": "...", "skillFolderHash": "..." }],
      "forceRefresh": true
    }
    ```
+
 4. API fetches fresh content from GitHub, computes hash, compares
 5. Returns list of skills with different hashes (updates available)
 
 ### Why `forceRefresh: true`?
 
-Both `v-skills check` and `v-skills update` always send `forceRefresh: true`. This ensures the API fetches fresh content from GitHub rather than using its Redis cache.
+Both `vjsp-skills check` and `vjsp-skills update` always send `forceRefresh: true`. This ensures the API fetches fresh content from GitHub rather than using its Redis cache.
 
 **Without forceRefresh:** Users saw phantom "updates available" due to stale cached hashes. The fix was to always fetch fresh.
 
@@ -94,12 +96,12 @@ If reading an older lock file version, it's wiped. Users must reinstall skills t
 
 ## Key Integration Points
 
-| Feature                    | Implementation                              |
-| -------------------------- | ------------------------------------------- |
-| `v-skills add`               | `src/add.ts` - full implementation          |
-| `v-skills experimental_sync` | `src/sync.ts` - crawl node_modules          |
-| `v-skills check`             | `POST /check-updates` API                   |
-| `v-skills update`            | `POST /check-updates` + reinstall per skill |
+| Feature                         | Implementation                              |
+| ------------------------------- | ------------------------------------------- |
+| `vjsp-skills add`               | `src/add.ts` - full implementation          |
+| `vjsp-skills experimental_sync` | `src/sync.ts` - crawl node_modules          |
+| `vjsp-skills check`             | `POST /check-updates` API                   |
+| `vjsp-skills update`            | `POST /check-updates` + reinstall per skill |
 
 ## Development
 
