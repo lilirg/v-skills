@@ -103,7 +103,7 @@ This is a test skill.
 
       const result = runCli(['list'], testDir);
       expect(result.stdout).toContain('test-skill');
-      expect(result.stdout).toContain('Project Skills');
+      expect(result.stdout).toContain('项目 技能');
       // Description should not be shown
       expect(result.stdout).not.toContain('A test skill for listing');
       expect(result.exitCode).toBe(0);
