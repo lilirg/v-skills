@@ -137,22 +137,22 @@ export async function runSync(args: string[], options: SyncOptions = {}): Promis
   const spinner = p.spinner();
 
   // 1. Discover skills from node_modules
-  spinner.start('Scanning node_modules for skills...');
+  spinner.start('正在扫描 node_modules 中的技能...');
   const discoveredSkills = await discoverNodeModuleSkills(cwd);
 
   if (discoveredSkills.length === 0) {
-    spinner.stop(pc.yellow('No skills found'));
-    p.outro(pc.dim('No SKILL.md files found in node_modules.'));
+    spinner.stop(pc.yellow('未找到技能'));
+    p.outro(pc.dim('在 node_modules 中未找到 SKILL.md 文件。'));
     return;
   }
 
   spinner.stop(
-    `Found ${pc.green(String(discoveredSkills.length))} skill${discoveredSkills.length > 1 ? 's' : ''} in node_modules`
+    `在 node_modules 中找到 ${pc.green(String(discoveredSkills.length))} 个技能`
   );
 
   // Show discovered skills
   for (const skill of discoveredSkills) {
-    p.log.info(`${pc.cyan(skill.name)} ${pc.dim(`from ${skill.packageName}`)}`);
+    p.log.info(`${pc.cyan(skill.name)} ${pc.dim(`来自 ${skill.packageName}`)}`);
     if (skill.description) {
       p.log.message(pc.dim(`  ${skill.description}`));
     }
@@ -165,7 +165,7 @@ export async function runSync(args: string[], options: SyncOptions = {}): Promis
 
   if (options.force) {
     toInstall.push(...discoveredSkills);
-    p.log.info(pc.dim('Force mode: reinstalling all skills'));
+    p.log.info(pc.dim('强制模式: 重新安装所有技能'));
   } else {
     for (const skill of discoveredSkills) {
       const existingEntry = localLock.skills[skill.name];
@@ -182,18 +182,18 @@ export async function runSync(args: string[], options: SyncOptions = {}): Promis
 
     if (upToDate.length > 0) {
       p.log.info(
-        pc.dim(`${upToDate.length} skill${upToDate.length !== 1 ? 's' : ''} already up to date`)
+        pc.dim(`${upToDate.length} 个技能已经是最新的`)
       );
     }
 
     if (toInstall.length === 0) {
       console.log();
-      p.outro(pc.green('All skills are up to date.'));
+      p.outro(pc.green('所有技能都是最新的。'));
       return;
     }
   }
 
-  p.log.info(`${toInstall.length} skill${toInstall.length !== 1 ? 's' : ''} to install/update`);
+  p.log.info(`${toInstall.length} 个技能需要安装/更新`);
 
   // 3. Select agents
   let targetAgents: AgentType[];
@@ -210,19 +210,19 @@ export async function runSync(args: string[], options: SyncOptions = {}): Promis
   }
 
   console.log();
-  p.note(summaryLines.join('\n'), 'Sync Summary');
+  p.note(summaryLines.join('\n'), '同步摘要');
 
   if (!options.yes) {
-    const confirmed = await p.confirm({ message: 'Proceed with sync?' });
+    const confirmed = await p.confirm({ message: '继续同步?' });
 
     if (p.isCancel(confirmed) || !confirmed) {
-      p.cancel('Sync cancelled');
+      p.cancel('同步已取消');
       process.exit(0);
     }
   }
 
   // 5. Install skills (always project-scoped, always symlink)
-  spinner.start('Syncing skills...');
+  spinner.start('正在同步技能...');
 
   const results: Array<{
     skill: string;
@@ -253,7 +253,7 @@ export async function runSync(args: string[], options: SyncOptions = {}): Promis
     }
   }
 
-  spinner.stop('Sync complete');
+  spinner.stop('同步完成');
 
   // 6. Update local lock file
   const successful = results.filter((r) => r.success);
@@ -304,13 +304,13 @@ export async function runSync(args: string[], options: SyncOptions = {}): Promis
     }
 
     const skillCount = bySkill.size;
-    const title = pc.green(`Synced ${skillCount} skill${skillCount !== 1 ? 's' : ''}`);
+    const title = pc.green(`已同步 ${skillCount} 个技能`);
     p.note(resultLines.join('\n'), title);
   }
 
   if (failed.length > 0) {
     console.log();
-    p.log.error(pc.red(`Failed to install ${failed.length}`));
+    p.log.error(pc.red(`安装失败 ${failed.length} 个`));
     for (const r of failed) {
       p.log.message(`  ${pc.red('✗')} ${r.skill} → ${r.agent}: ${pc.dim(r.error)}`);
     }
@@ -320,7 +320,7 @@ export async function runSync(args: string[], options: SyncOptions = {}): Promis
 
   console.log();
   p.outro(
-    pc.green('Done!') + pc.dim('  Review skills before use; they run with full agent permissions.')
+    pc.green('完成!') + pc.dim('  使用前请检查技能；它们以完整的智能体权限运行。')
   );
 }
 

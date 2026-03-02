@@ -335,7 +335,7 @@ async function handleWellKnownSkills(
   options: AddOptions,
   spinner: ReturnType<typeof p.spinner>
 ): Promise<void> {
-  spinner.start('Discovering skills from well-known endpoint...');
+  spinner.start('正在从 well-known 端点发现技能...');
 
   // Fetch all skills from the well-known endpoint
   const skills = await wellKnownProvider.fetchAllSkills(url);
@@ -455,7 +455,7 @@ async function handleWellKnownSkills(
     });
 
     if (p.isCancel(scope)) {
-      p.cancel('Installation cancelled');
+      p.cancel('安装已取消');
       process.exit(0);
     }
 
@@ -467,19 +467,19 @@ async function handleWellKnownSkills(
 
   if (!options.copy && !options.yes) {
     const modeChoice = await p.select({
-      message: 'Installation method',
+      message: '安装方法',
       options: [
         {
           value: 'symlink',
-          label: 'Symlink (Recommended)',
-          hint: 'Single source of truth, easy updates',
+          label: '符号链接 (推荐)',
+          hint: '单一数据源，易于更新',
         },
-        { value: 'copy', label: 'Copy to all agents', hint: 'Independent copies for each agent' },
+        { value: 'copy', label: '复制到所有智能体', hint: '每个智能体独立副本' },
       ],
     });
 
     if (p.isCancel(modeChoice)) {
-      p.cancel('Installation cancelled');
+      p.cancel('安装已取消');
       process.exit(0);
     }
 
@@ -570,7 +570,7 @@ async function handleWellKnownSkills(
     }
   }
 
-  spinner.stop('Installation complete');
+  spinner.stop('安装完成');
 
   console.log();
   const successful = results.filter((r) => r.success);
@@ -745,10 +745,10 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
   try {
     const spinner = p.spinner();
 
-    spinner.start('Parsing source...');
+    spinner.start('正在解析源...');
     const parsed = parseSource(source);
     spinner.stop(
-      `Source: ${parsed.type === 'local' ? parsed.localPath! : parsed.url}${parsed.ref ? ` @ ${pc.yellow(parsed.ref)}` : ''}${parsed.subpath ? ` (${parsed.subpath})` : ''}${parsed.skillFilter ? ` ${pc.dim('@')}${pc.cyan(parsed.skillFilter)}` : ''}`
+      `源: ${parsed.type === 'local' ? parsed.localPath! : parsed.url}${parsed.ref ? ` @ ${pc.yellow(parsed.ref)}` : ''}${parsed.subpath ? ` (${parsed.subpath})` : ''}${parsed.skillFilter ? ` ${pc.dim('@')}${pc.cyan(parsed.skillFilter)}` : ''}`
     );
 
     // Handle well-known skills from arbitrary URLs
@@ -761,20 +761,20 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
 
     if (parsed.type === 'local') {
       // Use local path directly, no cloning needed
-      spinner.start('Validating local path...');
+      spinner.start('正在验证本地路径...');
       if (!existsSync(parsed.localPath!)) {
-        spinner.stop(pc.red('Path not found'));
-        p.outro(pc.red(`Local path does not exist: ${parsed.localPath}`));
+        spinner.stop(pc.red('路径未找到'));
+        p.outro(pc.red(`本地路径不存在: ${parsed.localPath}`));
         process.exit(1);
       }
       skillsDir = parsed.localPath!;
-      spinner.stop('Local path validated');
+      spinner.stop('本地路径已验证');
     } else {
       // Clone repository for remote sources
-      spinner.start('Cloning repository...');
+      spinner.start('正在克隆仓库...');
       tempDir = await cloneRepo(parsed.url, parsed.ref);
       skillsDir = tempDir;
-      spinner.stop('Repository cloned');
+      spinner.stop('仓库已克隆');
     }
 
     // If skillFilter is present from @skill syntax (e.g., owner/repo@skill-name),
@@ -790,26 +790,26 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
     // (via --skill or @skill syntax)
     const includeInternal = !!(options.skill && options.skill.length > 0);
 
-    spinner.start('Discovering skills...');
+    spinner.start('正在发现技能...');
     const skills = await discoverSkills(skillsDir, parsed.subpath, {
       includeInternal,
       fullDepth: options.fullDepth,
     });
 
     if (skills.length === 0) {
-      spinner.stop(pc.red('No skills found'));
+      spinner.stop(pc.red('未找到技能'));
       p.outro(
-        pc.red('No valid skills found. Skills require a SKILL.md with name and description.')
+        pc.red('未找到有效技能。技能需要包含名称和描述的 SKILL.md 文件。')
       );
       await cleanup(tempDir);
       process.exit(1);
     }
 
-    spinner.stop(`Found ${pc.green(skills.length)} skill${skills.length > 1 ? 's' : ''}`);
+    spinner.stop(`找到 ${pc.green(skills.length)} 个技能`);
 
     if (options.list) {
       console.log();
-      p.log.step(pc.bold('Available Skills'));
+      p.log.step(pc.bold('可用技能'));
 
       // Group available skills by plugin for list output
       const groupedSkills: Record<string, Skill[]> = {};
@@ -844,7 +844,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
 
       // Print ungrouped
       if (ungroupedSkills.length > 0) {
-        if (sortedGroups.length > 0) console.log(pc.bold('General'));
+        if (sortedGroups.length > 0) console.log(pc.bold('通用'));
         for (const skill of ungroupedSkills) {
           p.log.message(`  ${pc.cyan(getSkillDisplayName(skill))}`);
           p.log.message(`    ${pc.dim(skill.description)}`);
@@ -852,7 +852,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
       }
 
       console.log();
-      p.outro('Use --skill <name> to install specific skills');
+      p.outro('使用 --skill <name> 来安装特定技能');
       await cleanup(tempDir);
       process.exit(0);
     }
@@ -862,13 +862,13 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
     if (options.skill?.includes('*')) {
       // --skill '*' selects all skills
       selectedSkills = skills;
-      p.log.info(`Installing all ${skills.length} skills`);
+      p.log.info(`安装所有 ${skills.length} 个技能`);
     } else if (options.skill && options.skill.length > 0) {
       selectedSkills = filterSkills(skills, options.skill);
 
       if (selectedSkills.length === 0) {
-        p.log.error(`No matching skills found for: ${options.skill.join(', ')}`);
-        p.log.info('Available skills:');
+        p.log.error(`未找到匹配的技能: ${options.skill.join(', ')}`);
+        p.log.info('可用技能:');
         for (const s of skills) {
           p.log.message(`  - ${getSkillDisplayName(s)}`);
         }
@@ -876,17 +876,15 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
         process.exit(1);
       }
 
-      p.log.info(
-        `Selected ${selectedSkills.length} skill${selectedSkills.length !== 1 ? 's' : ''}: ${selectedSkills.map((s) => pc.cyan(getSkillDisplayName(s))).join(', ')}`
-      );
+      p.log.info(`已选择 ${selectedSkills.length} 个技能: ${selectedSkills.map((s) => pc.cyan(getSkillDisplayName(s))).join(', ')}`);
     } else if (skills.length === 1) {
       selectedSkills = skills;
       const firstSkill = skills[0]!;
-      p.log.info(`Skill: ${pc.cyan(getSkillDisplayName(firstSkill))}`);
+      p.log.info(`技能: ${pc.cyan(getSkillDisplayName(firstSkill))}`);
       p.log.message(pc.dim(firstSkill.description));
     } else if (options.yes) {
       selectedSkills = skills;
-      p.log.info(`Installing all ${skills.length} skills`);
+      p.log.info(`安装所有 ${skills.length} 个技能`);
     } else {
       // Sort skills by plugin name first, then by skill name
       const sortedSkills = [...skills].sort((a, b) => {
@@ -942,7 +940,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
       }
 
       if (p.isCancel(selected)) {
-        p.cancel('Installation cancelled');
+        p.cancel('安装已取消');
         await cleanup(tempDir);
         process.exit(0);
       }
@@ -960,30 +958,30 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
     if (options.agent?.includes('*')) {
       // --agent '*' selects all agents
       targetAgents = validAgents as AgentType[];
-      p.log.info(`Installing to all ${targetAgents.length} agents`);
+      p.log.info(`安装到所有 ${targetAgents.length} 个智能体`);
     } else if (options.agent && options.agent.length > 0) {
       const invalidAgents = options.agent.filter((a) => !validAgents.includes(a));
 
-      if (invalidAgents.length > 0) {
-        p.log.error(`Invalid agents: ${invalidAgents.join(', ')}`);
-        p.log.info(`Valid agents: ${validAgents.join(', ')}`);
+      if (invalidAgents && invalidAgents.length > 0) {
+        p.log.error(`无效的智能体: ${invalidAgents.join(', ')}`);
+        p.log.info(`有效的智能体: ${validAgents.join(', ')}`);
         await cleanup(tempDir);
         process.exit(1);
       }
 
       targetAgents = options.agent as AgentType[];
     } else {
-      spinner.start('Loading agents...');
+      spinner.start('正在加载智能体...');
       const installedAgents = await detectInstalledAgents();
       const totalAgents = Object.keys(agents).length;
-      spinner.stop(`${totalAgents} agents`);
+      spinner.stop(`${totalAgents} 个智能体`);
 
       if (installedAgents.length === 0) {
         if (options.yes) {
           targetAgents = validAgents as AgentType[];
-          p.log.info('Installing to all agents');
+          p.log.info('安装到所有智能体');
         } else {
-          p.log.info('Select agents to install skills to');
+          p.log.info('选择要安装技能的智能体');
 
           const allAgentChoices = Object.entries(agents).map(([key, config]) => ({
             value: key as AgentType,
@@ -997,7 +995,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
           );
 
           if (p.isCancel(selected)) {
-            p.cancel('Installation cancelled');
+            p.cancel('安装已取消');
             await cleanup(tempDir);
             process.exit(0);
           }
@@ -1009,10 +1007,10 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
         targetAgents = ensureUniversalAgents(installedAgents);
         if (installedAgents.length === 1) {
           const firstAgent = installedAgents[0]!;
-          p.log.info(`Installing to: ${pc.cyan(agents[firstAgent].displayName)}`);
+          p.log.info(`安装到: ${pc.cyan(agents[firstAgent].displayName)}`);
         } else {
           p.log.info(
-            `Installing to: ${installedAgents.map((a) => pc.cyan(agents[a].displayName)).join(', ')}`
+            `安装到: ${installedAgents.map((a) => pc.cyan(agents[a].displayName)).join(', ')}`
           );
         }
       } else {
