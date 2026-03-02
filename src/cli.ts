@@ -197,9 +197,9 @@ ${BOLD}Examples:${RESET}
   ${DIM}$${RESET} skills remove my-skill                   ${DIM}# remove specific skill${RESET}
   ${DIM}$${RESET} skills remove skill1 skill2 -y           ${DIM}# remove multiple skills${RESET}
   ${DIM}$${RESET} skills remove --global my-skill          ${DIM}# remove from global scope${RESET}
-  ${DIM}$${RESET} skills rm --agent claude-code my-skill   ${DIM}# remove from specific agent${RESET}
+  ${DIM}$${RESET} skills rm --agent vjsp my-skill          ${DIM}# remove from specific agent${RESET}
   ${DIM}$${RESET} skills remove --all                      ${DIM}# remove all skills${RESET}
-  ${DIM}$${RESET} skills remove --skill '*' -a cursor      ${DIM}# remove all skills from cursor${RESET}
+  ${DIM}$${RESET} skills remove --skill '*' -a vjsp        ${DIM}# remove all skills from vjsp${RESET}
 
 Discover more skills at ${TEXT}https://skills.sh/${RESET}
 `);

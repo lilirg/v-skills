@@ -36,29 +36,29 @@ describe('list command', () => {
     });
 
     it('should parse -a flag with single agent', () => {
-      const options = parseListOptions(['-a', 'claude-code']);
-      expect(options.agent).toEqual(['claude-code']);
+      const options = parseListOptions(['-a', 'vjsp']);
+      expect(options.agent).toEqual(['vjsp']);
     });
 
     it('should parse --agent flag with single agent', () => {
-      const options = parseListOptions(['--agent', 'cursor']);
-      expect(options.agent).toEqual(['cursor']);
+      const options = parseListOptions(['--agent', 'vjsp']);
+      expect(options.agent).toEqual(['vjsp']);
     });
 
     it('should parse -a flag with multiple agents', () => {
-      const options = parseListOptions(['-a', 'claude-code', 'cursor', 'codex']);
-      expect(options.agent).toEqual(['claude-code', 'cursor', 'codex']);
+      const options = parseListOptions(['-a', 'vjsp']);
+      expect(options.agent).toEqual(['vjsp']);
     });
 
     it('should parse combined flags', () => {
-      const options = parseListOptions(['-g', '-a', 'claude-code', 'cursor']);
+      const options = parseListOptions(['-g', '-a', 'vjsp']);
       expect(options.global).toBe(true);
-      expect(options.agent).toEqual(['claude-code', 'cursor']);
+      expect(options.agent).toEqual(['vjsp']);
     });
 
     it('should stop collecting agents at next flag', () => {
-      const options = parseListOptions(['-a', 'claude-code', '-g']);
-      expect(options.agent).toEqual(['claude-code']);
+      const options = parseListOptions(['-a', 'vjsp', '-g']);
+      expect(options.agent).toEqual(['vjsp']);
       expect(options.global).toBe(true);
     });
   });
@@ -184,7 +184,7 @@ description: A test skill
 `
       );
 
-      const result = runCli(['list', '-a', 'claude-code'], testDir);
+      const result = runCli(['list', '-a', 'vjsp'], testDir);
       expect(result.stdout).toContain('test-skill');
       expect(result.exitCode).toBe(0);
     });

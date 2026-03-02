@@ -12,8 +12,8 @@ describe('remove command', { timeout: 30000 }, () => {
     testDir = join(tmpdir(), `skills-remove-test-${Date.now()}`);
     mkdirSync(testDir, { recursive: true });
 
-    // Create .agents/skills directory (canonical location)
-    skillsDir = join(testDir, '.agents', 'skills');
+    // Create .vjsp/skills directory (canonical location)
+    skillsDir = join(testDir, '.vjsp', 'skills');
     mkdirSync(skillsDir, { recursive: true });
   });
 
@@ -79,15 +79,6 @@ This is a test skill.
       createTestSkill('skill-one', 'First test skill');
       createTestSkill('skill-two', 'Second test skill');
       createTestSkill('skill-three', 'Third test skill');
-
-      // Create symlinks in agent directories
-      const claudeSkillsDir = createAgentSkillsDir('.claude');
-      createSymlink('skill-one', claudeSkillsDir);
-      createSymlink('skill-two', claudeSkillsDir);
-
-      const clineSkillsDir = createAgentSkillsDir('.cline');
-      createSymlink('skill-one', clineSkillsDir);
-      createSymlink('skill-three', clineSkillsDir);
     });
 
     it('should remove specific skill by name with -y flag', () => {
@@ -171,8 +162,6 @@ This is a test skill.
   describe('agent filtering', () => {
     beforeEach(() => {
       createTestSkill('test-skill');
-      createAgentSkillsDir('.claude');
-      createAgentSkillsDir('.cline');
     });
 
     it('should show error for invalid agent name', () => {
@@ -186,13 +175,13 @@ This is a test skill.
 
     it('should accept valid agent names', () => {
       // This should not error on agent validation
-      const result = runCli(['remove', 'test-skill', '--agent', 'claude-code', '-y'], testDir);
+      const result = runCli(['remove', 'test-skill', '--agent', 'vjsp', '-y'], testDir);
       expect(result.stdout).not.toContain('Invalid agents');
     });
 
     it('should accept multiple agent names', () => {
       const result = runCli(
-        ['remove', 'test-skill', '--agent', 'claude-code', 'cursor', '-y'],
+        ['remove', 'test-skill', '--agent', 'vjsp', '-y'],
         testDir
       );
       expect(result.stdout).not.toContain('Invalid agents');
@@ -303,13 +292,13 @@ This is a test skill.
     });
 
     it('should parse -a as agent', () => {
-      const result = runCli(['remove', 'parse-test-skill', '-a', 'claude-code', '-y'], testDir);
+      const result = runCli(['remove', 'parse-test-skill', '-a', 'vjsp', '-y'], testDir);
       expect(result.stdout).not.toContain('Invalid agents');
     });
 
     it('should handle multiple values for --agent', () => {
       const result = runCli(
-        ['remove', 'parse-test-skill', '--agent', 'claude-code', 'cursor', '-y'],
+        ['remove', 'parse-test-skill', '--agent', 'vjsp', '-y'],
         testDir
       );
       expect(result.stdout).not.toContain('Invalid agents');

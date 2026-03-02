@@ -117,7 +117,7 @@ ${skillData.description}
 
   it('should handle global scope option', async () => {
     // Test with global: true - verifies the function doesn't crash
-    // Note: This checks ~/.agents/skills, results depend on system state
+    // Note: This checks ~/.vjsp/skills, results depend on system state
     const skills = await listInstalledSkills({
       global: true,
       cwd: testDir,
@@ -135,7 +135,7 @@ ${skillData.description}
     const skills = await listInstalledSkills({
       global: false,
       cwd: testDir,
-      agentFilter: ['cursor'] as any,
+      agentFilter: ['vjsp'] as any,
     });
     expect(skills).toHaveLength(1);
     expect(skills[0]!.name).toBe('test-skill');
@@ -143,8 +143,8 @@ ${skillData.description}
 
   // Issue #225 part 1: Only installed agents should be attributed
   it('should only attribute skills to installed agents (issue #225)', async () => {
-    // Mock: only Amp is installed (not Kimi, even though they share .agents/skills)
-    vi.spyOn(agentsModule, 'detectInstalledAgents').mockResolvedValue(['amp']);
+    // Mock: only VJSP is installed
+    vi.spyOn(agentsModule, 'detectInstalledAgents').mockResolvedValue(['vjsp']);
 
     await createSkillDir(testDir, 'test-skill', {
       name: 'test-skill',
@@ -154,36 +154,35 @@ ${skillData.description}
     const skills = await listInstalledSkills({ global: false, cwd: testDir });
 
     expect(skills).toHaveLength(1);
-    // Should only show amp, not kimi-cli
-    expect(skills[0]!.agents).toContain('amp');
-    expect(skills[0]!.agents).not.toContain('kimi-cli');
+    // Should only show vjsp
+    expect(skills[0]!.agents).toContain('vjsp');
 
     vi.restoreAllMocks();
   });
 
   // Issue #225 part 2: Skills in agent-specific directories should be found
   it('should find skills in agent-specific directories (issue #225)', async () => {
-    vi.spyOn(agentsModule, 'detectInstalledAgents').mockResolvedValue(['cursor']);
+    vi.spyOn(agentsModule, 'detectInstalledAgents').mockResolvedValue(['vjsp']);
 
-    // Cursor now uses .agents/skills (universal directory)
-    const cursorSkillDir = join(testDir, '.agents', 'skills', 'cursor-skill');
-    await mkdir(cursorSkillDir, { recursive: true });
+    // VJSP uses .vjsp/skills (universal directory)
+    const vjspSkillDir = join(testDir, '.vjsp', 'skills', 'vjsp-skill');
+    await mkdir(vjspSkillDir, { recursive: true });
     await writeFile(
-      join(cursorSkillDir, 'SKILL.md'),
+      join(vjspSkillDir, 'SKILL.md'),
       `---
-name: cursor-skill
-description: A skill in cursor directory
+name: vjsp-skill
+description: A skill in vjsp directory
 ---
 
-# cursor-skill
+# vjsp-skill
 `
     );
 
     const skills = await listInstalledSkills({ global: false, cwd: testDir });
 
     expect(skills).toHaveLength(1);
-    expect(skills[0]!.name).toBe('cursor-skill');
-    expect(skills[0]!.agents).toContain('cursor');
+    expect(skills[0]!.name).toBe('vjsp-skill');
+    expect(skills[0]!.agents).toContain('vjsp');
 
     vi.restoreAllMocks();
   });

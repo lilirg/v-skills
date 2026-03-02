@@ -84,7 +84,7 @@ Instructions here.
     const targetDir = join(testDir, 'project');
     mkdirSync(targetDir, { recursive: true });
 
-    const result = runCli(['add', testDir, '-y', '-g', '--agent', 'claude-code'], targetDir);
+    const result = runCli(['add', testDir, '-y', '-g', '--agent', 'vjsp'], targetDir);
     expect(result.stdout).toContain('my-skill');
     expect(result.stdout).toContain('Done!');
     expect(result.exitCode).toBe(0);
@@ -355,10 +355,10 @@ describe('parseAddOptions', () => {
   });
 
   it('should parse --skill wildcard with specific agents', () => {
-    const result = parseAddOptions(['source', '--skill', '*', '--agent', 'claude-code']);
+    const result = parseAddOptions(['source', '--skill', '*', '--agent', 'vjsp']);
     expect(result.source).toEqual(['source']);
     expect(result.options.skill).toEqual(['*']);
-    expect(result.options.agent).toEqual(['claude-code']);
+    expect(result.options.agent).toEqual(['vjsp']);
   });
 
   it('should parse --agent wildcard with specific skills', () => {

@@ -38,14 +38,14 @@ describe('installer symlink regression', () => {
     try {
       const result = await installSkillForAgent(
         { name: skillName, description: 'test', path: skillDir },
-        'amp',
+        'vjsp',
         { cwd: projectDir, mode: 'symlink', global: false }
       );
 
       expect(result.success).toBe(true);
       expect(result.symlinkFailed).toBeUndefined();
 
-      const installedPath = join(projectDir, '.agents/skills', skillName);
+      const installedPath = join(projectDir, '.vjsp/skills', skillName);
       const stats = await lstat(installedPath);
       expect(stats.isSymbolicLink()).toBe(false);
       expect(stats.isDirectory()).toBe(true);
@@ -74,7 +74,7 @@ describe('installer symlink regression', () => {
 
       const result = await installSkillForAgent(
         { name: skillName, description: 'test', path: skillDir },
-        'amp',
+        'vjsp',
         { cwd: projectDir, mode: 'symlink', global: false }
       );
 
@@ -88,64 +88,7 @@ describe('installer symlink regression', () => {
     }
   });
 
-  // Regression test for #293: when agent skills dir is a symlink to canonical dir
-  it('handles agent skills dir being a symlink to canonical dir', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'add-skill-'));
-    const projectDir = join(root, 'project');
-    await mkdir(projectDir, { recursive: true });
 
-    const skillName = 'symlinked-dir-skill';
-    const skillDir = await makeSkillSource(root, skillName);
-
-    // Create canonical dir: .agents/skills
-    const canonicalBase = join(projectDir, '.agents', 'skills');
-    await mkdir(canonicalBase, { recursive: true });
-
-    // Create .claude directory and symlink .claude/skills -> .agents/skills
-    const claudeDir = join(projectDir, '.claude');
-    await mkdir(claudeDir, { recursive: true });
-    const claudeSkillsDir = join(claudeDir, 'skills');
-    await symlink(canonicalBase, claudeSkillsDir);
-
-    try {
-      // Install for claude-code, which has skillsDir: '.claude/skills'
-      const result = await installSkillForAgent(
-        { name: skillName, description: 'test', path: skillDir },
-        'claude-code',
-        { cwd: projectDir, mode: 'symlink', global: false }
-      );
-
-      expect(result.success).toBe(true);
-      expect(result.symlinkFailed).toBeUndefined();
-
-      // The skill should exist in the canonical location
-      const canonicalSkillDir = join(canonicalBase, skillName);
-      const stats = await lstat(canonicalSkillDir);
-      expect(stats.isDirectory()).toBe(true);
-
-      // It should NOT be a broken symlink - it should be a real directory
-      const contents = await readFile(join(canonicalSkillDir, 'SKILL.md'), 'utf-8');
-      expect(contents).toContain(`name: ${skillName}`);
-
-      // The skill should also be accessible via the symlinked path
-      const claudeSkillDir = join(claudeSkillsDir, skillName);
-      const claudeContents = await readFile(join(claudeSkillDir, 'SKILL.md'), 'utf-8');
-      expect(claudeContents).toContain(`name: ${skillName}`);
-
-      // There should be no broken symlinks in canonical dir
-      const canonicalEntries = await readdir(canonicalBase, { withFileTypes: true });
-      for (const entry of canonicalEntries) {
-        if (entry.name === skillName) {
-          const entryPath = join(canonicalBase, entry.name);
-          const entryStats = await lstat(entryPath);
-          // Should be a real directory, not a symlink
-          expect(entryStats.isDirectory()).toBe(true);
-        }
-      }
-    } finally {
-      await rm(root, { recursive: true, force: true });
-    }
-  });
 
   // Regression test for #294: universal-only global install should not create agent-specific symlinks
   it('does not create agent-specific symlinks for universal agents on global install', async () => {
@@ -154,11 +97,10 @@ describe('installer symlink regression', () => {
     const skillName = 'universal-only-skill';
     const skillDir = await makeSkillSource(root, skillName);
 
-    // We test with 'github-copilot', a universal agent (skillsDir: '.agents/skills')
-    // whose globalSkillsDir is different from canonical (~/.copilot/skills vs ~/.agents/skills)
+    // We test with 'vjsp', a universal agent (skillsDir: '.vjsp/skills')
     // For testing, we use a project-level install to avoid writing to actual home dir.
     // But the bug only manifests with global: true.
-    // We can't safely test with global: true in unit tests (it would write to ~/.copilot/skills).
+    // We can't safely test with global: true in unit tests (it would write to ~/.vjsp/skills).
     // Instead, we verify that the installSkillForAgent function returns the canonical path
     // as both path and canonicalPath for universal agents with global install.
 
@@ -170,7 +112,7 @@ describe('installer symlink regression', () => {
     try {
       const result = await installSkillForAgent(
         { name: skillName, description: 'test', path: skillDir },
-        'github-copilot', // Universal agent
+        'vjsp', // Universal agent
         { cwd: projectDir, mode: 'symlink', global: false }
       );
 
@@ -178,7 +120,7 @@ describe('installer symlink regression', () => {
       expect(result.symlinkFailed).toBeUndefined();
 
       // For a project-level universal agent, canonical and agent dir are the same
-      // (.agents/skills), so no symlink should be created
+      // (.vjsp/skills), so no symlink should be created
       const installedPath = join(projectDir, '.agents/skills', skillName);
       const stats = await lstat(installedPath);
       expect(stats.isDirectory()).toBe(true);

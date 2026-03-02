@@ -26,8 +26,8 @@ describe('removeCommand canonical protection', () => {
 
     // Mock/Setup agent directories
     // We need to simulate the structure that getInstallPath and getCanonicalPath expect
-    // Default skills dir is .agents/skills
-    await mkdir(join(tempDir, '.agents/skills'), { recursive: true });
+    // Default skills dir is .vjsp/skills
+    await mkdir(join(tempDir, '.vjsp/skills'), { recursive: true });
 
     // Setup agent directory
     // VJSP uses .vjsp/skills
@@ -41,7 +41,7 @@ describe('removeCommand canonical protection', () => {
 
   it('should NOT remove canonical storage if other agents still have the skill installed', async () => {
     const skillName = 'test-skill';
-    const canonicalPath = join(tempDir, '.agents/skills', skillName);
+    const canonicalPath = join(tempDir, '.vjsp/skills', skillName);
     const vjspPath = join(tempDir, '.vjsp/skills', skillName);
 
     // 1. Create canonical storage
@@ -73,7 +73,7 @@ describe('removeCommand canonical protection', () => {
 
   it('should remove canonical storage if NO other agents are using it', async () => {
     const skillName = 'test-skill-2';
-    const canonicalPath = join(tempDir, '.agents/skills', skillName);
+    const canonicalPath = join(tempDir, '.vjsp/skills', skillName);
     const vjspPath = join(tempDir, '.vjsp/skills', skillName);
 
     await mkdir(canonicalPath, { recursive: true });
