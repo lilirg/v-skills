@@ -1,6 +1,6 @@
 # vjsp-skills
 
-开放代理技能生态系统的 CLI 工具。
+个人开发者基于[skills](https://github.com/vercel-labs/skills)开发的技能生态系统的 CLI 工具。
 
 <!-- agent-list:start -->
 支持 **VJSP-AI-Code**。
