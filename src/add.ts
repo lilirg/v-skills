@@ -1164,7 +1164,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
     }
 
     console.log();
-    p.note(summaryLines.join('\n'), 'Installation Summary');
+    p.note(summaryLines.join('\n'), '安装摘要');
 
     // Security audit functionality removed along with telemetry
 
@@ -1172,7 +1172,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
       const confirmed = await p.confirm({ message: '继续安装？' });
 
       if (p.isCancel(confirmed) || !confirmed) {
-        p.cancel('Installation cancelled');
+        p.cancel('已取消安装');
         await cleanup(tempDir);
         process.exit(0);
       }
@@ -1207,7 +1207,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
       }
     }
 
-    spinner.stop('Installation complete');
+    spinner.stop('安装完成');
 
     console.log();
     const successful = results.filter((r) => r.success);
@@ -1396,24 +1396,24 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
 
     console.log();
     p.outro(
-      pc.green('Done!') +
-        pc.dim('  Review skills before use; they run with full agent permissions.')
+      pc.green('已完成安装！') +
+        pc.dim('  使用前请先检查相关技能；这些技能运行时具有完整的代理权限。')
     );
 
     // Prompt for find-skills after successful install
     await promptForFindSkills(options, targetAgents);
   } catch (error) {
     if (error instanceof GitCloneError) {
-      p.log.error(pc.red('Failed to clone repository'));
+      p.log.error(pc.red('克隆存储库失败'));
       // Print each line of the error message separately for better formatting
       for (const line of error.message.split('\n')) {
         p.log.message(pc.dim(line));
       }
     } else {
-      p.log.error(error instanceof Error ? error.message : 'Unknown error occurred');
+      p.log.error(error instanceof Error ? error.message : '未知错误');
     }
     showInstallTip();
-    p.outro(pc.red('Installation failed'));
+    p.outro(pc.red('安装失败'));
     process.exit(1);
   } finally {
     await cleanup(tempDir);
@@ -1491,14 +1491,14 @@ async function promptForFindSkills(
           agent: findSkillsAgents,
         });
       } catch {
-        p.log.warn('Failed to install find-skills. You can try again with:');
+        p.log.warn('安装 find-skills 技能失败。您可以尝试再次运行：');
         p.log.message(pc.dim('  npx vjsp-skills add vercel-labs/skills@find-skills -g -y --all'));
       }
     } else {
       // User declined - dismiss the prompt
       await dismissPrompt('findSkillsPrompt');
       p.log.message(
-        pc.dim('You can install it later with: npx vjsp-skills add vercel-labs/skills@find-skills')
+        pc.dim('您可以稍后安装它：npx vjsp-skills add vercel-labs/skills@find-skills')
       );
     }
   } catch {

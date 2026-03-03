@@ -122,7 +122,11 @@ export async function discoverSkills(
   }
 
   // Search common skill locations first
-  const prioritySearchDirs = [searchPath, join(searchPath, '.vjsp/skills')];
+  const prioritySearchDirs = [
+    searchPath, 
+    join(searchPath, '.vjsp/skills'),
+    join(searchPath, 'skills')  // 优先搜索 skills 目录
+  ];
 
   for (const dir of prioritySearchDirs) {
     try {
