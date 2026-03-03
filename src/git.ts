@@ -9,17 +9,19 @@ export class GitCloneError extends Error {
   readonly url: string;
   readonly isTimeout: boolean;
   readonly isAuthError: boolean;
+  readonly isNetworkError: boolean;
 
-  constructor(message: string, url: string, isTimeout = false, isAuthError = false) {
+  constructor(message: string, url: string, isTimeout = false, isAuthError = false, isNetworkError = false) {
     super(message);
     this.name = 'GitCloneError';
     this.url = url;
     this.isTimeout = isTimeout;
     this.isAuthError = isAuthError;
+    this.isNetworkError = isNetworkError;
   }
 }
 
-export async function cloneRepo(url: string, ref?: string): Promise<string> {
+export async function cloneRepo(url: string, ref?: string, useMirror = false): Promise<string> {
   const tempDir = await mkdtemp(join(tmpdir(), 'skills-'));
   // Set environment variable before creating git instance
   process.env.GIT_TERMINAL_PROMPT = '0';
@@ -28,8 +30,14 @@ export async function cloneRepo(url: string, ref?: string): Promise<string> {
   });
   const cloneOptions = ref ? ['--depth', '1', '--branch', ref] : ['--depth', '1'];
 
+  // If using mirror, replace GitHub domain with mirror
+  let actualUrl = url;
+  if (useMirror && url.includes('github.com')) {
+    actualUrl = url.replace('github.com', 'bgithub.xyz');
+  }
+
   try {
-    await git.clone(url, tempDir, cloneOptions);
+    await git.clone(actualUrl, tempDir, cloneOptions);
     return tempDir;
   } catch (error) {
     // Clean up temp dir on failure
@@ -42,6 +50,19 @@ export async function cloneRepo(url: string, ref?: string): Promise<string> {
       errorMessage.includes('could not read Username') ||
       errorMessage.includes('Permission denied') ||
       errorMessage.includes('Repository not found');
+    
+    // Detect network errors
+    const isNetworkError =
+      errorMessage.includes('connect') ||
+      errorMessage.includes('network') ||
+      errorMessage.includes('refused') ||
+      errorMessage.includes('timeout') ||
+      errorMessage.includes('host') ||
+      errorMessage.includes('unreachable') ||
+      errorMessage.includes('ENOTFOUND') ||
+      errorMessage.includes('ECONNREFUSED') ||
+      errorMessage.includes('ECONNRESET') ||
+      errorMessage.includes('ETIMEDOUT');
 
     if (isTimeout) {
       throw new GitCloneError(
@@ -51,6 +72,7 @@ export async function cloneRepo(url: string, ref?: string): Promise<string> {
           `  - HTTPS：gh auth status（如果使用 GitHub CLI）`,
         url,
         true,
+        false,
         false
       );
     }
@@ -63,11 +85,23 @@ export async function cloneRepo(url: string, ref?: string): Promise<string> {
           `  - HTTPS：运行 'gh auth login' 或配置 git 凭据`,
         url,
         false,
+        true,
+        false
+      );
+    }
+
+    if (isNetworkError) {
+      throw new GitCloneError(
+        `网络连接失败：${url}\n` +
+          `  错误信息：${errorMessage}`,
+        url,
+        false,
+        false,
         true
       );
     }
 
-    throw new GitCloneError(`克隆失败：${url}: ${errorMessage}`, url, false, false);
+    throw new GitCloneError(`克隆失败：${url}: ${errorMessage}`, url, false, false, false);
   }
 }
 

@@ -772,7 +772,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
     } else {
       // Clone repository for remote sources
       spinner.start('正在克隆仓库...');
-      tempDir = await cloneRepo(parsed.url, parsed.ref);
+      tempDir = await cloneRepoWithMirrorRetry(parsed.url, parsed.ref, spinner);
       skillsDir = tempDir;
       spinner.stop('仓库已克隆');
     }
@@ -1403,13 +1403,14 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
     // Prompt for find-skills after successful install
     await promptForFindSkills(options, targetAgents);
   } catch (error) {
-    if (error instanceof GitCloneError) {
+    // Skip displaying GitCloneError messages for network errors since they're handled in cloneRepoWithMirrorRetry
+    if (error instanceof GitCloneError && !error.isNetworkError) {
       p.log.error(pc.red('克隆存储库失败'));
       // Print each line of the error message separately for better formatting
       for (const line of error.message.split('\n')) {
         p.log.message(pc.dim(line));
       }
-    } else {
+    } else if (!(error instanceof GitCloneError && error.isNetworkError)) {
       p.log.error(error instanceof Error ? error.message : '未知错误');
     }
     showInstallTip();
@@ -1428,6 +1429,39 @@ async function cleanup(tempDir: string | null) {
     } catch {
       // Ignore cleanup errors
     }
+  }
+}
+
+/**
+ * Clone repository with mirror retry logic for network errors
+ */
+async function cloneRepoWithMirrorRetry(url: string, ref?: string, spinner?: any): Promise<string> {
+  try {
+    return await cloneRepo(url, ref);
+  } catch (error) {
+    // If it's a network error and the URL is from GitHub, ask user about mirror
+    if (error instanceof GitCloneError && error.isNetworkError && url.includes('github.com')) {
+      p.log.error(pc.red('网络连接失败'));
+      p.log.message(pc.dim('GitHub 仓库连接失败，可能是网络问题。'));
+      
+      const useMirror = await p.confirm({
+        message: '是否从镜像站仓库拉取？',
+        initialValue: true
+      });
+      
+      if (p.isCancel(useMirror)) {
+        p.outro(pc.yellow('操作已取消'));
+        process.exit(1);
+      }
+      
+      if (useMirror) {
+        if (spinner) spinner.start('正在从镜像站克隆仓库...');
+        return await cloneRepo(url, ref, true);
+      }
+    }
+    
+    // Re-throw the original error if not handled
+    throw error;
   }
 }
 
