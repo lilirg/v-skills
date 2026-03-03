@@ -317,7 +317,7 @@ description: 此技能功能的简要描述
 // Check and Update Commands
 // ============================================
 
-const AGENTS_DIR = '.agents';
+const AGENTS_DIR = '.vjsp';
 const LOCK_FILE = '.skill-lock.json';
 const CHECK_UPDATES_API_URL = 'https://add-skill.vercel.sh/check-updates';
 const CURRENT_LOCK_VERSION = 3; // Bumped from 2 to 3 for folder hash support

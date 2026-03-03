@@ -34,7 +34,7 @@ src/
 ├── agents.ts        # Agent definitions and detection
 ├── installer.ts     # Skill installation logic (symlink/copy) + listInstalledSkills
 ├── skills.ts        # Skill discovery and parsing
-├── skill-lock.ts    # Global lock file management (~/.agents/.skill-lock.json)
+├── skill-lock.ts    # Global lock file management (~/.vjsp/.skill-lock.json)
 ├── local-lock.ts    # Local lock file management (skills-lock.json, checked in)
 ├── sync.ts          # Sync command - crawl node_modules for skills
 ├── source-parser.ts # Parse git URLs, GitHub shorthand, local paths
@@ -66,7 +66,7 @@ tests/
 
 ### How `vjsp-skills check` and `vjsp-skills update` Work
 
-1. Read `~/.agents/.skill-lock.json` for installed skills
+1. Read `~/.vjsp/.skill-lock.json` for installed skills
 2. For each skill, get `skillFolderHash` from lock file
 3. POST to `https://add-skill.vercel.sh/check-updates` with:
 
