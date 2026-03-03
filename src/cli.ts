@@ -35,12 +35,12 @@ const DIM = '\x1b[38;5;102m'; // darker gray for secondary text
 const TEXT = '\x1b[38;5;145m'; // lighter gray for primary text
 
 const LOGO_LINES = [
-  '███████╗██╗  ██╗██╗██╗     ██╗     ███████╗',
-  '██╔════╝██║ ██╔╝██║██║     ██║     ██╔════╝',
-  '███████╗█████╔╝ ██║██║     ██║     ███████╗',
-  '╚════██║██╔═██╗ ██║██║     ██║     ╚════██║',
-  '███████║██║  ██╗██║███████╗███████╗███████║',
-  '╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚══════╝',
+  '██╗   ██╗     ██╗███████╗██████╗     ███████╗██╗  ██╗██╗██╗     ██╗     ███████╗',
+  '██║   ██║     ██║██╔════╝██╔══██╗    ██╔════╝██║ ██╔╝██║██║     ██║     ██╔════╝',
+  '██║   ██║     ██║███████╗██████╔╝    ███████╗█████╔╝ ██║██║     ██║     ███████╗',
+  '╚██╗ ██╔╝██   ██║╚════██║██╔═══╝     ╚════██║██╔═██╗ ██║██║     ██║     ╚════██║',
+  ' ╚████╔╝ ╚█████╔╝███████╗██║         ███████║██║  ██╗██║███████╗███████╗███████║',
+  '  ╚═══╝   ╚════╝ ╚══════╝╚═╝         ╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚══════╝',
 ];
 
 // 256-color middle grays - visible on both light and dark backgrounds
@@ -53,10 +53,55 @@ const GRAYS = [
   '\x1b[38;5;238m', // darker gray
 ];
 
+// 渐变颜色函数 - 从左到右: #0ec1fe -> #3240df -> #dc2695
+function getGradientColor(position: number, total: number): string {
+  // 将位置转换为 0-1 的范围
+  const t = position / (total - 1);
+  
+  // 定义三个关键颜色点
+  const colors = [
+    { r: 14, g: 193, b: 254 },   // #0ec1fe
+    { r: 50, g: 64, b: 223 },    // #3240df  
+    { r: 220, g: 38, b: 149 }    // #dc2695
+  ];
+  
+  // 根据位置计算插值
+  let color: { r: number; g: number; b: number };
+  if (t < 0.5) {
+    // 从第一个颜色到第二个颜色
+    const localT = t * 2;
+    const color0 = colors[0]!;
+    const color1 = colors[1]!;
+    color = {
+      r: Math.round(color0.r + (color1.r - color0.r) * localT),
+      g: Math.round(color0.g + (color1.g - color0.g) * localT),
+      b: Math.round(color0.b + (color1.b - color0.b) * localT)
+    };
+  } else {
+    // 从第二个颜色到第三个颜色
+    const localT = (t - 0.5) * 2;
+    const color1 = colors[1]!;
+    const color2 = colors[2]!;
+    color = {
+      r: Math.round(color1.r + (color2.r - color1.r) * localT),
+      g: Math.round(color1.g + (color2.g - color1.g) * localT),
+      b: Math.round(color1.b + (color2.b - color1.b) * localT)
+    };
+  }
+  
+  // 返回 ANSI 256 颜色代码
+  return `\x1b[38;2;${color.r};${color.g};${color.b}m`;
+}
+
 function showLogo(): void {
   console.log();
-  LOGO_LINES.forEach((line, i) => {
-    console.log(`${GRAYS[i]}${line}${RESET}`);
+  LOGO_LINES.forEach((line) => {
+    let coloredLine = '';
+    for (let i = 0; i < line.length; i++) {
+      const color = getGradientColor(i, line.length);
+      coloredLine += `${color}${line[i]}`;
+    }
+    console.log(`${coloredLine}${RESET}`);
   });
 }
 

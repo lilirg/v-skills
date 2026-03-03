@@ -1037,13 +1037,13 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
         options: [
           {
             value: false,
-            label: 'Project',
-            hint: 'Install in current directory (committed with your project)',
+            label: '项目',
+            hint: '安装到当前目录（与项目一起提交）',
           },
           {
             value: true,
-            label: 'Global',
-            hint: 'Install in home directory (available across all projects)',
+            label: '全局',
+            hint: '安装到主目录（在所有项目中可用）',
           },
         ],
       });
@@ -1066,15 +1066,15 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
         options: [
           {
             value: 'symlink',
-            label: 'Symlink (Recommended)',
-            hint: 'Single source of truth, easy updates',
+            label: '符号链接（推荐）',
+            hint: '单源 truths，易于更新',
           },
-          { value: 'copy', label: 'Copy to all agents', hint: 'Independent copies for each agent' },
+          { value: 'copy', label: '复制到所有智能体', hint: '每个智能体都有独立的副本' },
         ],
       });
 
       if (p.isCancel(modeChoice)) {
-        p.cancel('Installation cancelled');
+        p.cancel('安装已取消');
         await cleanup(tempDir);
         process.exit(0);
       }
