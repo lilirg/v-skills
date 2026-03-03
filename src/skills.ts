@@ -114,8 +114,8 @@ export async function discoverSkills(
       skill = enhanceSkill(skill);
       skills.push(skill);
       seenNames.add(skill.name);
-      // Only return early if fullDepth is not set
-      if (!options?.fullDepth) {
+      // Only return early if fullDepth is explicitly set to false
+      if (options?.fullDepth === false) {
         return skills;
       }
     }

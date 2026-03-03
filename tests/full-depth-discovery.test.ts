@@ -100,7 +100,7 @@ description: Nested skill 2
     expect(names).toEqual(['nested-skill-1', 'nested-skill-2', 'root-skill']);
   });
 
-  it('should default to early return (fullDepth: false behavior) when no option is provided', async () => {
+  it('should default to full depth search (fullDepth: true behavior) when no option is provided', async () => {
     // Create root SKILL.md
     writeFileSync(
       join(testDir, 'SKILL.md'),
@@ -126,11 +126,12 @@ description: Nested skill
 `
     );
 
-    // No options passed - should default to early return
+    // No options passed - should default to full depth search
     const skills = await discoverSkills(testDir);
 
-    expect(skills).toHaveLength(1);
-    expect(skills[0].name).toBe('root-skill');
+    expect(skills).toHaveLength(2);
+    const names = skills.map(s => s.name).sort();
+    expect(names).toEqual(['nested-skill', 'root-skill']);
   });
 
   it('should still find all skills when no root SKILL.md exists (regardless of fullDepth)', async () => {
