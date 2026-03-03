@@ -192,7 +192,7 @@ function multiselect<Value>(opts: {
     ...opts,
     // Cast is safe: our options always have labels, which satisfies p.Option requirements
     options: opts.options as p.Option<Value>[],
-    message: `${opts.message} ${pc.dim('(space to toggle)')}`,
+    message: `${opts.message} ${pc.dim('(空格键切换选择)')}`,
   }) as Promise<Value[] | symbol>;
 }
 
@@ -294,7 +294,7 @@ async function selectAgentsInteractive(options: {
     : [];
 
   const selected = await searchMultiselect({
-    message: 'Which agents do you want to install to?',
+    message: '您想要安装到哪些智能体？',
     items: otherChoices,
     initialSelected,
     lockedSection: universalSection,
@@ -439,17 +439,17 @@ async function handleWellKnownSkills(
 
   if (options.global === undefined && !options.yes && supportsGlobal) {
     const scope = await p.select({
-      message: 'Installation scope',
+      message: '安装范围',
       options: [
         {
           value: false,
-          label: 'Project',
-          hint: 'Install in current directory (committed with your project)',
+          label: '项目',
+          hint: '安装到当前目录（与项目一起提交）',
         },
         {
           value: true,
-          label: 'Global',
-          hint: 'Install in home directory (available across all projects)',
+          label: '全局',
+          hint: '安装到主目录（在所有项目中可用）',
         },
       ],
     });
@@ -535,7 +535,7 @@ async function handleWellKnownSkills(
   p.note(summaryLines.join('\n'), '安装摘要');
 
   if (!options.yes) {
-    const confirmed = await p.confirm({ message: '继续安装?' });
+    const confirmed = await p.confirm({ message: '继续安装？' });
 
     if (p.isCancel(confirmed) || !confirmed) {
       p.cancel('安装已取消');
@@ -921,7 +921,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
         }
 
         selected = await p.groupMultiselect({
-          message: `Select skills to install ${pc.dim('(space to toggle)')}`,
+          message: `选择要安装的技能 ${pc.dim('(空格键切换选择)')}`,
           options: grouped,
           required: true,
         });
@@ -933,7 +933,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
         }));
 
         selected = await multiselect({
-          message: 'Select skills to install',
+          message: '选择要安装的技能',
           options: skillChoices,
           required: true,
         });
@@ -1033,7 +1033,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
 
     if (options.global === undefined && !options.yes && supportsGlobal) {
       const scope = await p.select({
-        message: 'Installation scope',
+        message: '安装范围',
         options: [
           {
             value: false,
@@ -1062,7 +1062,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
 
     if (!options.copy && !options.yes) {
       const modeChoice = await p.select({
-        message: 'Installation method',
+        message: '安装方法',
         options: [
           {
             value: 'symlink',
@@ -1169,7 +1169,7 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
     // Security audit functionality removed along with telemetry
 
     if (!options.yes) {
-      const confirmed = await p.confirm({ message: 'Proceed with installation?' });
+      const confirmed = await p.confirm({ message: '继续安装？' });
 
       if (p.isCancel(confirmed) || !confirmed) {
         p.cancel('Installation cancelled');
@@ -1459,7 +1459,7 @@ async function promptForFindSkills(
     console.log();
     p.log.message(pc.dim("One-time prompt - you won't be asked again if you dismiss."));
     const install = await p.confirm({
-      message: `Install the ${pc.cyan('find-skills')} skill? It helps your agent discover and suggest skills.`,
+      message: `是否安装 ${pc.cyan('find-skills')} 技能？它可以帮助您的智能体发现和推荐技能。`,
     });
 
     if (p.isCancel(install)) {
