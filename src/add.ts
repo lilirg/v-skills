@@ -48,6 +48,7 @@ import {
   getLastSelectedAgents,
   saveSelectedAgents,
 } from './skill-lock.ts';
+import { scanSkill, formatSecurityScanResults, hasHighSeverityPatterns, type SkillSecurityScan } from './security-scanner.ts';
 import { addSkillToLocalLock, computeSkillFolderHash } from './local-lock.ts';
 import type { Skill, AgentType } from './types.ts';
 import packageJson from '../package.json' assert { type: 'json' };
@@ -1166,7 +1167,68 @@ export async function runAdd(args: string[], options: AddOptions = {}): Promise<
     console.log();
     p.note(summaryLines.join('\n'), '安装摘要');
 
-    // Security audit functionality removed along with telemetry
+    // Security scanning for suspicious patterns
+    if (selectedSkills.length > 0) {
+      spinner.start('正在扫描技能代码中的可疑模式...');
+      
+      const securityScans: SkillSecurityScan[] = [];
+      let hasHighSeverityIssues = false;
+      
+      // Scan each selected skill
+      for (const skill of selectedSkills) {
+        const scan = await scanSkill(skill.path, getSkillDisplayName(skill));
+        securityScans.push(scan);
+        
+        if (hasHighSeverityPatterns(scan)) {
+          hasHighSeverityIssues = true;
+        }
+      }
+      
+      spinner.stop('安全扫描完成');
+      
+      // Display security scan results
+      let securityWarningShown = false;
+      for (const scan of securityScans) {
+        if (scan.suspiciousFiles.length > 0) {
+          securityWarningShown = true;
+          const scanResults = formatSecurityScanResults(scan);
+          console.log();
+          p.note(scanResults.join('\n'), '安全扫描结果');
+        }
+      }
+      
+      // Show warning if high severity issues found
+      if (hasHighSeverityIssues) {
+        console.log();
+        p.log.warn(pc.yellow('⚠️  发现高严重性安全风险!'));
+        p.log.message(pc.dim('  这些技能包含高风险操作，如命令执行、文件删除等。'));
+        p.log.message(pc.dim('  请仔细审查代码后再决定是否安装。'));
+        console.log();
+        
+        // Ask for explicit confirmation when high severity issues are found
+        if (!options.yes) {
+          const proceed = await p.confirm({ 
+            message: '发现高风险操作，是否继续安装？',
+            initialValue: false
+          });
+          
+          if (p.isCancel(proceed) || !proceed) {
+            p.cancel('安装已取消');
+            await cleanup(tempDir);
+            process.exit(0);
+          }
+        }
+      } else if (securityWarningShown) {
+        console.log();
+        p.log.info(pc.yellow('ℹ️  发现中等或低风险操作'));
+        p.log.message(pc.dim('  这些技能包含网络请求、文件操作等常见功能。'));
+        console.log();
+      } else {
+        console.log();
+        p.log.info(pc.green('✅ 未发现可疑模式'));
+        console.log();
+      }
+    }
 
     if (!options.yes) {
       const confirmed = await p.confirm({ message: '继续安装？' });
